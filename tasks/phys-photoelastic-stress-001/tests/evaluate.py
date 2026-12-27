@@ -13,6 +13,13 @@ def write_outputs(reward_path: Path, report_path: Path, reward: float, report: d
     print(json.dumps(report))
 
 
+def single_field(pairs):
+    # Count before dict conversion so duplicate keys cannot overwrite each other.
+    if len(pairs) != 1:
+        raise ValueError("expected exactly one answer field")
+    return dict(pairs)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gt", required=True)
@@ -29,7 +36,7 @@ def main():
         write_outputs(Path(args.reward), Path(args.report), 0.0, {"reward": 0, "reason": "answer.json missing"})
         return
     try:
-        ans = json.loads(pred_path.read_text(encoding="utf-8"))
+        ans = json.loads(pred_path.read_text(encoding="utf-8"), object_pairs_hook=single_field)
     except Exception as exc:
         write_outputs(Path(args.reward), Path(args.report), 0.0, {"reward": 0, "reason": f"invalid json: {exc}"})
         return

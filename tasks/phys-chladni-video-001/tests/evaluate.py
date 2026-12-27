@@ -3,6 +3,14 @@
 import argparse, json
 from pathlib import Path
 
+
+def single_field(pairs):
+    # Count before dict conversion so duplicate keys cannot overwrite each other.
+    if len(pairs) != 1:
+        raise ValueError("expected exactly one answer field")
+    return dict(pairs)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gt", required=True)
@@ -17,7 +25,7 @@ def main():
         Path(args.report).write_text(json.dumps({"reward": 0, "error": "missing answer.json"}, indent=2) + "\n", encoding="utf-8")
         return
     try:
-        data = json.loads(ans_p.read_text(encoding="utf-8"))
+        data = json.loads(ans_p.read_text(encoding="utf-8"), object_pairs_hook=single_field)
         pred = data["ascending_order"]
         if not isinstance(pred, list) or not all(type(x) is int for x in pred):
             raise ValueError("ascending_order must be a list of integer clip IDs")
