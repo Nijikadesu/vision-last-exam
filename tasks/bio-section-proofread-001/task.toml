@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+  { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-section-proofread-001"
+version = "0.1.0"
+description = "Reconcile returning neurite branches in one serial electron microscopy reconstruction"
+keywords = ["vle", "superhuman-vision", "serial-sections", "proofreading", "microscopy", "bio", "D03"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+face_policy = "strict_zero_face"
+audio_removed = true
+modality = "multi_image"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "II. Hyper-Capacity"
+source_platform = "Zenodo"
+source_id = "10.5281/zenodo.7142003"
+source_license = "CC-BY-4.0"
+reward_rule = "Exact membership in one 3D connected component, checked against the source segmentation. Binary 1 for the correct set in any order and 0 otherwise."
+image_count = 32
+image_resolution = "640x640"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

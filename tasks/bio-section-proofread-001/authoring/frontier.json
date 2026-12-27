@@ -1,0 +1,108 @@
+{
+  "protocol": "Independent fresh Codex agents with the requested model and effort. Only the English instruction and public assets were supplied to the solver in an offline Docker workspace. Local shell and image tools were available. The grader was run separately after collection. Settings are recorded by the harness, not independently attested by a model provider.",
+  "model": "GPT-6.3 Astra",
+  "reasoning_effort": "xhigh",
+  "web_search": 0,
+  "docker_network": "none",
+  "host_mounts": [],
+  "task_file_sha256": {
+    "assets/section01.png": "588c9c62beec914f46bcf4dd4f184e70d74e7331dd360d660baff2fc45b16d68",
+    "assets/section02.png": "60dc49aff334e5e347695238f51d0c1e669235d91780b2af0a8f079b2cfc180d",
+    "assets/section03.png": "6cf487e27075de0b8c34f2bfaba8849a6da65320b655e2b7c8f7eb2963f4c073",
+    "assets/section04.png": "27c80006593ba40a8d1d86c60c8fb44673a094739440c96b2b61323b9c379053",
+    "assets/section05.png": "612b234eea2cb57e9d366b575b57d9cb6f2b2af1db958e3a6aa935e8a555b47f",
+    "assets/section06.png": "12c0ddab709de79b450450c31a424d7bea791524c58080fd06e5571b76df0618",
+    "assets/section07.png": "f9cef5584ce08f422335bef01cc5aae794ac524f3d94ae8be28470b446defa1c",
+    "assets/section08.png": "5ad88bc988010d8ba9eab019b020b0d258f6d7195aae27119a5576e595a31365",
+    "assets/section09.png": "4bd5e6c311c326538e89157150880b33171955f7b69440a7b51abf17fdd774c5",
+    "assets/section10.png": "c1743f60ccb3998a8a4cac81235dfd0b650991030d84c93588af4a677d9f3451",
+    "assets/section11.png": "1031a6295a1be9b56f74984019e2da09f853e2aeb722418c875839c22e9ebceb",
+    "assets/section12.png": "16caa26b4bb02df7c1b663ef59144af0300d20b294aa1a25848e11064b1d401b",
+    "assets/section13.png": "b9b6afccec2c8651599a66ac1ac3032e4c67cd188ebc25a2de408814c0db8d8e",
+    "assets/section14.png": "05b0615235d45353be56ad6068ac6d959535c635dad75b13a9a52d4a85a855fb",
+    "assets/section15.png": "f9856a099105f0ec21ab30bd7183ef59c54dd79e8c253cc8a5355fe9354aed66",
+    "assets/section16.png": "9119882d93bc1b4d3b8e7bf9e5299e032f6d56d0a34b9a6de2df80628ca1c9cc",
+    "assets/section17.png": "0abd0570110108860ac557e17b6f279e0a9c13b2cf00d73172b5acf328e1cc2e",
+    "assets/section18.png": "b7f202f5a2079a362d1f70718364a425434d7c18a5dd73fdef2ab993c4df728c",
+    "assets/section19.png": "4d1898983f47660b80ea9472b34f9fd68f1876c4dce4cbdf59dcfd9d0e2502f6",
+    "assets/section20.png": "b27315f97cc30ea8256ec16d32b9df15f45b146a93f9a7bf2df06a1634ca80c0",
+    "assets/section21.png": "9b1a671047156f1c78a7b7baaffbc7f27d104888520c7677769b9b05117365e2",
+    "assets/section22.png": "c9d1a96f8aa266101568de3e11a9aa8058c1d2fc9f88711d1b030c521244405d",
+    "assets/section23.png": "2a1fc69cbdbda5ca7a3eac2be60a03eb11e7c32ddfd6013882cd09da339eb5e7",
+    "assets/section24.png": "cd3fcafc9a080112e425fc4e8a742e314f6549a35c7c48da22b78697d6d3727b",
+    "assets/section25.png": "b1b7fd4eaf84e9faa25b7135e505d703ee74d551da3a1a508fa7b263cb83edcd",
+    "assets/section26.png": "ddd1c6899142f8417e13bf9335c9f029ede502dee72f759a118e973c82a447d8",
+    "assets/section27.png": "275a646186196601cf0b5e5df8154cfa3c9c22c9cd03d3205b5fda8e6ae5bc13",
+    "assets/section28.png": "07b57eb4e7013cc92c99b48f171753e3299ed93d432abf60152a8e427837a828",
+    "assets/section29.png": "874a0940970a974b9b708bc33174ed90450861af97cb7f5afc83549c78b33570",
+    "assets/section30.png": "33fef733e4f3fcf6a8d22649540a8f32ea9c610b2aa1823f7130625a72b3cc91",
+    "assets/section31.png": "ff64c369a0c12eccc00f1cb816adef77abbb3392987078eddb3cf7ce838e49fd",
+    "assets/seed.png": "de8ea75a92add53a3ebf2e115f9c1a287681894386d89d18de8f02f975a63c1a",
+    "assets/sites.csv": "c6e8c66e33a9dea7c9abc7552268865e861469366d25095846d7b3259e36985c",
+    "instruction.md": "a4d5c97bc2e8b541078694e27edc0fd602f3d3bf24131dc70e232f0454115b12"
+  },
+  "grader_file_sha256": {
+    "evaluate.py": "85bab287226b6693027d4c6b328e9e4e710d6ce987f28325a54a65d518fd97af",
+    "gt.json": "6dca2c677897564288228e6ad82cd09e4910a9e8fae91d555bf068758f513dd3",
+    "tissue.npz": "3c9a833fcc9995830ae813b512320adbdc43c436da9e469cf461bb702949141d"
+  },
+  "submitted_task": {
+    "trials": 1,
+    "input_archive_sha256": "0d23309dbc148f7d9af9b519eb6d3f166a585f25bec5a0881c45c376fa42da95",
+    "started_utc": "2026-12-27T05:42:31.389695+00:00",
+    "collected_utc": "2026-12-27T05:47:33.225829+00:00",
+    "inputs_unchanged": true,
+    "public_file_count": 34,
+    "shell_calls": 13,
+    "image_displays": 23,
+    "distinct_display_names": 22,
+    "answer": {
+      "join": [
+        13,
+        17,
+        74
+      ]
+    },
+    "report": {
+      "valid": true,
+      "score": 0,
+      "correct": 3,
+      "missed": [
+        28,
+        68
+      ],
+      "spurious": []
+    },
+    "observations": "The solver used the dark oval above the myelin band, point overlays, section montages, orthogonal cuts and contrast-adjusted crops. It traced the main profile into the neck on 13 and the right branch on 15. It rejected 49 and missed both returns through section 08. The submitted JSON was valid and graded normally."
+  },
+  "contact_sheet_control": {
+    "trials": 1,
+    "input_archive_sha256": "87a01f4915f307addee369be691318b1ebc2c2db9905807cd6bdd8e03a4f04a2",
+    "started_utc": "2026-12-27T06:00:13.013014+00:00",
+    "collected_utc": "2026-12-27T06:05:34.977072+00:00",
+    "inputs_unchanged": true,
+    "public_file_count": 44,
+    "shell_calls": 11,
+    "image_displays": 42,
+    "distinct_display_names": 42,
+    "answer": {
+      "join": [
+        13,
+        17,
+        74
+      ]
+    },
+    "report": {
+      "valid": true,
+      "score": 0,
+      "correct": 3,
+      "missed": [
+        28,
+        68
+      ],
+      "spurious": []
+    },
+    "additional_images": "Diagnostic only. Ten overlapping four-section contact sheets show all 31 sections and all 30 adjacent pairs. The solver displayed all ten. The original 34 files and grader are unchanged.",
+    "observations": "The solver inspected the junctions and ran path searches within individual sections. The same omissions persisted. Full-field display alone does not establish attention at a given location. The two returns also have the smallest erosion margins, so the trial does not separate visual sensitivity from 3D path integration."
+  }
+}
