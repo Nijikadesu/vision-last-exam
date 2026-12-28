@@ -1,0 +1,417 @@
+{
+  "counts": {
+    "boards": 371,
+    "errors": 28,
+    "squares": 52,
+    "moves": 222,
+    "valid_game_errors": 1,
+    "with_move_errors": 5,
+    "valid_game": 218
+  },
+  "cases": {
+    "board_005": {
+      "setup": "setup_00",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "g8": [
+          ".",
+          "r"
+        ],
+        "h8": [
+          "r",
+          "."
+        ]
+      }
+    },
+    "board_012": {
+      "setup": "setup_01",
+      "recorded_move": "d2d4",
+      "valid_game_position": false,
+      "diff": {
+        "d6": [
+          ".",
+          "q"
+        ],
+        "d8": [
+          "q",
+          "."
+        ]
+      }
+    },
+    "board_030": {
+      "setup": "setup_03",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "f5": [
+          "K",
+          "N"
+        ]
+      }
+    },
+    "board_031": {
+      "setup": "setup_04",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "f5": [
+          "K",
+          "N"
+        ]
+      }
+    },
+    "board_032": {
+      "setup": "setup_05",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "f5": [
+          "K",
+          "N"
+        ]
+      }
+    },
+    "board_033": {
+      "setup": "setup_05",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "f5": [
+          "K",
+          "N"
+        ]
+      }
+    },
+    "board_034": {
+      "setup": "setup_06",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "f5": [
+          "K",
+          "N"
+        ]
+      }
+    },
+    "board_035": {
+      "setup": "setup_06",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "f5": [
+          "K",
+          "N"
+        ]
+      }
+    },
+    "board_045": {
+      "setup": "setup_08",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "b7": [
+          "p",
+          "."
+        ],
+        "c6": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_078": {
+      "setup": "setup_13",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "e8": [
+          "r",
+          "."
+        ]
+      }
+    },
+    "board_079": {
+      "setup": "setup_13",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "a5": [
+          ".",
+          "B"
+        ],
+        "a6": [
+          ".",
+          "B"
+        ],
+        "e8": [
+          "r",
+          "."
+        ],
+        "h5": [
+          "B",
+          "."
+        ],
+        "h6": [
+          "B",
+          "."
+        ]
+      }
+    },
+    "board_097": {
+      "setup": "setup_16",
+      "recorded_move": "f8a3",
+      "valid_game_position": false,
+      "diff": {
+        "b1": [
+          "N",
+          "."
+        ],
+        "g1": [
+          ".",
+          "N"
+        ]
+      }
+    },
+    "board_098": {
+      "setup": "setup_16",
+      "recorded_move": "b8a6",
+      "valid_game_position": false,
+      "diff": {
+        "b1": [
+          "N",
+          "."
+        ],
+        "g1": [
+          ".",
+          "N"
+        ]
+      }
+    },
+    "board_160": {
+      "setup": "setup_25",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_161": {
+      "setup": "setup_25",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_162": {
+      "setup": "setup_25",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_163": {
+      "setup": "setup_25",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_164": {
+      "setup": "setup_26",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_165": {
+      "setup": "setup_26",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_166": {
+      "setup": "setup_26",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_167": {
+      "setup": "setup_26",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "d2": [
+          "p",
+          "."
+        ],
+        "e2": [
+          ".",
+          "p"
+        ]
+      }
+    },
+    "board_174": {
+      "setup": "setup_27",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "a1": [
+          ".",
+          "R"
+        ],
+        "b6": [
+          "R",
+          "."
+        ]
+      }
+    },
+    "board_175": {
+      "setup": "setup_28",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "a1": [
+          ".",
+          "R"
+        ],
+        "b6": [
+          "R",
+          "."
+        ]
+      }
+    },
+    "board_176": {
+      "setup": "setup_28",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "a1": [
+          ".",
+          "R"
+        ],
+        "b6": [
+          "R",
+          "."
+        ]
+      }
+    },
+    "board_186": {
+      "setup": "setup_30",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "b4": [
+          "b",
+          "."
+        ],
+        "c3": [
+          ".",
+          "b"
+        ]
+      }
+    },
+    "board_187": {
+      "setup": "setup_31",
+      "recorded_move": "",
+      "valid_game_position": false,
+      "diff": {
+        "b4": [
+          "b",
+          "."
+        ],
+        "c3": [
+          ".",
+          "b"
+        ]
+      }
+    },
+    "board_218": {
+      "setup": "setup_35",
+      "recorded_move": "e2e4",
+      "valid_game_position": false,
+      "diff": {
+        "d8": [
+          "q",
+          "k"
+        ],
+        "e8": [
+          "k",
+          "q"
+        ]
+      }
+    },
+    "board_259": {
+      "setup": "setup_39",
+      "recorded_move": "e4d5",
+      "valid_game_position": true,
+      "diff": {
+        "b8": [
+          "n",
+          "b"
+        ],
+        "c8": [
+          "b",
+          "n"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "source": "https://huggingface.co/datasets/felixfabricius/robot-chess-commentator-squares",
+  "revision": "d71ba52761e497b18bbe5743efcbafb0d1f21091",
+  "files": {
+    "train.parquet": {
+      "url": "https://huggingface.co/datasets/felixfabricius/robot-chess-commentator-squares/resolve/d71ba52761e497b18bbe5743efcbafb0d1f21091/data/boards/train-00000-of-00001.parquet",
+      "sha256": "0936de5f53a9c579a3ec0ec0a186c4c5083271c4823c4bf62889181c47e83335"
+    },
+    "test.parquet": {
+      "url": "https://huggingface.co/datasets/felixfabricius/robot-chess-commentator-squares/resolve/d71ba52761e497b18bbe5743efcbafb0d1f21091/data/boards/test-00000-of-00001.parquet",
+      "sha256": "09058170e3c00362911b8a5c1f5a4298bd4428adc91d9d5a5372a02dbf91d272"
+    },
+    "val.parquet": {
+      "url": "https://huggingface.co/datasets/felixfabricius/robot-chess-commentator-squares/resolve/d71ba52761e497b18bbe5743efcbafb0d1f21091/data/boards/val-00000-of-00001.parquet",
+      "sha256": "f32ed3181327b4dfbd8119250bc019315e0401e2899e63db1d865c83a4a065f4"
+    },
+    "squares.md": {
+      "url": "https://huggingface.co/datasets/felixfabricius/robot-chess-commentator-squares/resolve/d71ba52761e497b18bbe5743efcbafb0d1f21091/README.md",
+      "sha256": "66f8a90076299f2396e3ef10d87cbac3e3d572b612d713f8e1aa4e9000ccf114"
+    },
+    "calibration.json": {
+      "url": "https://huggingface.co/datasets/felixfabricius/robot-chess-commentator-squares/resolve/d71ba52761e497b18bbe5743efcbafb0d1f21091/calibration.json",
+      "sha256": "13da6f190409c601c5b97b67ce457001c8dfc93accef43fe1c682cd733cdfe09"
+    }
+  },
+  "credit": "Felix Fabricius, 2026, Robot chess commentator, boards configuration. CC BY 4.0. Files re-encoded as lossless RGB PNGs without metadata. Task concept and square comparison added here.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "records": {
+    "a1": {
+      "board": "board_132",
+      "setup": "setup_20",
+      "split": "test.parquet",
+      "recorded_corner": 3,
+      "view": {
+        "bl": "a8",
+        "br": "a1",
+        "tl": "h8",
+        "tr": "h1"
+      },
+      "fen": "2B4r/1r2bp1k/n3N1p1/Pp1pp1Qp/3Bq1P1/2PPn1R1/P3NP1P/1K3R2 w - - 1 24",
+      "previous": "2B2r2/1r2bp1k/n3N1p1/Pp1pp1Qp/3Bq1P1/2PPn1R1/P3NP1P/1K3R2 b - - 0 23",
+      "move": "f8h8",
+      "native_hash": "99eb3fc684ee5d0929cd9a8d3777be8339ab2838337bdaf02aa66dd6fcb9af24",
+      "public_hash": "348ffffd27a06dc4b3a3941e0ca160842ca8d726ce3d2cb06b11077c338ca65a"
+    },
+    "a2": {
+      "board": "board_133",
+      "setup": "setup_21",
+      "split": "test.parquet",
+      "recorded_corner": 2,
+      "view": {
+        "bl": "h8",
+        "br": "a8",
+        "tl": "h1",
+        "tr": "a1"
+      },
+      "fen": "2B4r/1r2bp1k/n3N1p1/Pp1pp1Qp/3Bq1P1/2PPn1R1/P3NP1P/1K3R2 w - - 1 24",
+      "previous": "2B2r2/1r2bp1k/n3N1p1/Pp1pp1Qp/3Bq1P1/2PPn1R1/P3NP1P/1K3R2 b - - 0 23",
+      "move": "f8h8",
+      "native_hash": "00685fb63faf9fdeb87f34f5b64896155b688e6bed232f6711e447c88bac3ef2",
+      "public_hash": "e95490dc89ad6d7b14803876dbebf7ecbe2940e4bd617b4435c2761aa57b1f95"
+    },
+    "b1": {
+      "board": "board_359",
+      "setup": "setup_47",
+      "split": "train.parquet",
+      "recorded_corner": 3,
+      "view": {
+        "bl": "a8",
+        "br": "a1",
+        "tl": "h8",
+        "tr": "h1"
+      },
+      "fen": "r4rk1/2p2ppp/b1n5/p2pp1N1/1p1PPB1q/bPN1nP1P/P1P1B1P1/1R2QRK1 w - - 2 15",
+      "previous": "r4rk1/1bp2ppp/2n5/p2pp1N1/1p1PPB1q/bPN1nP1P/P1P1B1P1/1R2QRK1 b - - 1 14",
+      "move": "b7a6",
+      "native_hash": "bd536424b433d4a1d853393162cf697debc1870e65ab90555ebe1bf69590ff27",
+      "public_hash": "4c9c432c9de5c4590f1c4086a2d590c54604678bb87bc9de6453d54930541309"
+    },
+    "b2": {
+      "board": "board_360",
+      "setup": "setup_48",
+      "split": "train.parquet",
+      "recorded_corner": 0,
+      "view": {
+        "bl": "a1",
+        "br": "h1",
+        "tl": "a8",
+        "tr": "h8"
+      },
+      "fen": "r4rk1/2p2ppp/b1n5/p2pp1N1/1p1PPB1q/bPN1nP1P/P1P1B1P1/1R2QRK1 w - - 2 15",
+      "previous": "r4rk1/1bp2ppp/2n5/p2pp1N1/1p1PPB1q/bPN1nP1P/P1P1B1P1/1R2QRK1 b - - 1 14",
+      "move": "b7a6",
+      "native_hash": "618c06025c2eb7ee768247043a8eb68a9edc3ae31916b522cf1d8a0d25259dd3",
+      "public_hash": "efbee127c641872c34e73633f8c6fe513b9f627c22f103432a63acb4ffba1a45"
+    }
+  }
+}

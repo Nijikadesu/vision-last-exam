@@ -1,0 +1,516 @@
+{
+  "first": {
+    "condition": "four photographs",
+    "model_requested": "gpt-6.3-astra",
+    "effort_requested": "xhigh",
+    "context": "none",
+    "started": "2026-12-28T03:01:04.050262+00:00",
+    "closed": "2026-12-28T03:06:30.283401+00:00",
+    "network": "none",
+    "mounts": [],
+    "user": "65534:65534",
+    "image": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66",
+    "web_search": 0,
+    "input_sha256": {
+      "assets/a1.png": "348ffffd27a06dc4b3a3941e0ca160842ca8d726ce3d2cb06b11077c338ca65a",
+      "assets/a2.png": "e95490dc89ad6d7b14803876dbebf7ecbe2940e4bd617b4435c2761aa57b1f95",
+      "assets/b1.png": "4c9c432c9de5c4590f1c4086a2d590c54604678bb87bc9de6453d54930541309",
+      "assets/b2.png": "efbee127c641872c34e73633f8c6fe513b9f627c22f103432a63acb4ffba1a45",
+      "instruction.md": "13aacb1ee5fd7d378984b343aaebddb4264cc32fa6aa91c1ccab5d1b1dc9b3ac"
+    },
+    "packet_sha256": "fe99168fcdd8f748d8e2bf43c8610fde4e1201ad4777a67e323407eeb012fbae",
+    "evaluator_sha256": "e8a26216225aa8f5479e8c931ff14ff67ea7bb7a1ec4e3e616915f8128064a77",
+    "gt_sha256": "60950bd0b20713fb2e2c8843311f42a4df4a79064857ed9c268c19de42138188",
+    "answer": {
+      "keep": [
+        6,
+        9,
+        21,
+        36,
+        37,
+        54
+      ]
+    },
+    "report": {
+      "valid": true,
+      "score": 1,
+      "details": {
+        "keep": {
+          "ok": true,
+          "miss": [],
+          "extra": [],
+          "correct": 6
+        }
+      }
+    },
+    "author_of_method": "solver",
+    "method": "# Comparison of A and B\n\nI viewed a1.png, a2.png, b1.png and b2.png, then inspected enlarged versions with coordinates (a1_coords.png, a2_coords.png, b1_coords.png, b2_coords.png) and without overlays (a1_g.png, a2_g.png, b1_g.png, b2_g.png). Pillow and NumPy in labels.py draw an 8 by 8 grid using estimated board corners and the supplied orientations. solve.py fits approximate radial directions and heights to observed A piece tips and bases by least squares. I also inspected a1_polar.png and a2_polar.png, local OpenCV remaps in polar.py which straighten the tall pieces near f1. These are all the displays inspected.\n\nThe light rook's notched crown above the back rank of A aligns with f1, behind the closer pieces. The same square in B has a light crenellated rook. A light round-headed pawn is on a2 in both. The dark horse in A beside the dark tall piece on e4 has its base on e3, where B also shows a dark knight in profile. The short dark round-headed pieces on d5, e5 and f7 match across sets. Other shared squares show different silhouettes or colors, such as A's tall piece at b1 versus B's rook, A's pawn at c3 versus B's knight, a light versus dark pawn at a5, and a knight versus bishop at a6.\n\ncompare.py records visual labels and converts matching squares to IDs. Positions and labels are visual estimates, particularly pieces partly hidden by other pieces on e2, e3 and f1 in A. The fitted heights are approximate, not an exact camera calibration.",
+    "events": [
+      {
+        "n": 1,
+        "kind": "run",
+        "requested": "2026-12-28T03:01:33.128709+00:00",
+        "success": true,
+        "sha256": "763e73d47cf24e5ff776809508357bd14f955950be433c6c449eba03aeeb97eb",
+        "command_sha256": "62fcea6c764221680e69d5e91fbf0d906ba19e210e145a274c007b2b95895b6e"
+      },
+      {
+        "n": 2,
+        "kind": "run",
+        "requested": "2026-12-28T03:01:37.154447+00:00",
+        "success": true,
+        "sha256": "48838eb76e3bb6a4bb4d179e29db49108487711bc7330e7b515a20ec1f8d1f2c",
+        "command_sha256": "7ac09414dfac8551323e98e45db0b743b193d6b483606257ec4afb2bf56d0f9d"
+      },
+      {
+        "n": 3,
+        "kind": "show",
+        "requested": "2026-12-28T03:01:37.698001+00:00",
+        "success": true,
+        "sha256": "aff77fe8a620bf952c7965d3adeabc8058676b8eb74f98e9cd608dd98e408c00",
+        "path": "a1.png"
+      },
+      {
+        "n": 4,
+        "kind": "show",
+        "requested": "2026-12-28T03:01:37.904632+00:00",
+        "success": true,
+        "sha256": "5e8efbd6cf2fce41a7a50ec1034f7daa1ee94d498911be1528fce79b9a6294d1",
+        "path": "a2.png"
+      },
+      {
+        "n": 5,
+        "kind": "show",
+        "requested": "2026-12-28T03:01:38.104165+00:00",
+        "success": true,
+        "sha256": "ce19d905ee8be349d79079985cbbc35dd1d8055ec262fd7f767d0d56fcab76ac",
+        "path": "b1.png"
+      },
+      {
+        "n": 6,
+        "kind": "show",
+        "requested": "2026-12-28T03:01:38.300201+00:00",
+        "success": true,
+        "sha256": "55022a5c8efa0dd0bf3f20d186ff90b2964cb5d205cf7ce4d4ece67ef380a8b9",
+        "path": "b2.png"
+      },
+      {
+        "n": 7,
+        "kind": "run",
+        "requested": "2026-12-28T03:04:42.701893+00:00",
+        "success": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command_sha256": "59d43c23d81e888bfa8cc5e8674174f712353e1d324a902b9421d61127e3d488"
+      },
+      {
+        "n": 8,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:50.133336+00:00",
+        "success": true,
+        "sha256": "6ffc264f0906ef73d63c6e920b4f9aeb8bcf26094a4b128d80aff859ea6a03ec",
+        "path": "a1_coords.png"
+      },
+      {
+        "n": 9,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:50.512532+00:00",
+        "success": true,
+        "sha256": "8a606e68e912ea5057b86088ba9a77d78b34e7563abb44df37706029cfa04385",
+        "path": "a2_coords.png"
+      },
+      {
+        "n": 10,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:55.240542+00:00",
+        "success": true,
+        "sha256": "babbe0646f1631e105ca0cf1c89e81e8965705e46512880afdf58e21fae02236",
+        "path": "b1_coords.png"
+      },
+      {
+        "n": 11,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:55.473357+00:00",
+        "success": true,
+        "sha256": "902c1e30c8c921da209b9cc0a6e747aa0585f7f3d7a735b974a067eef72755d2",
+        "path": "b2_coords.png"
+      },
+      {
+        "n": 12,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:03.502791+00:00",
+        "success": true,
+        "sha256": "ae2b731f61ed85eaed3eff9a85a62df3c2768499bca37df60da22a4f94b6520f",
+        "path": "a1_g.png"
+      },
+      {
+        "n": 13,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:03.723628+00:00",
+        "success": true,
+        "sha256": "95ac31e643c9b141d8b0d824a4819baa4549885c36b05becd0229ad18bf4e3af",
+        "path": "a2_g.png"
+      },
+      {
+        "n": 14,
+        "kind": "run",
+        "requested": "2026-12-28T03:05:30.471723+00:00",
+        "success": true,
+        "sha256": "659c8deaa23ecfe09c2c1ae2b02092482472d73a51340f8f73c62d97d864eb8d",
+        "command_sha256": "1bf3e361730ceafed88cbe0e2ce0144298a115160528102b6dc3376237a032c5"
+      },
+      {
+        "n": 15,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:35.945193+00:00",
+        "success": true,
+        "sha256": "ad88324a3cd0edae183cfccde5b2999c4055994f416d0a4ef922daf69bce03ac",
+        "path": "b1_g.png"
+      },
+      {
+        "n": 16,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:36.277610+00:00",
+        "success": true,
+        "sha256": "3f7d3f2eec911cfd92fdf39d404037c3a3aa06b84ef05e10441475f94b2039bf",
+        "path": "b2_g.png"
+      },
+      {
+        "n": 17,
+        "kind": "run",
+        "requested": "2026-12-28T03:05:50.752484+00:00",
+        "success": true,
+        "sha256": "43ebfcaa821da26e0c77696a0a19db58a7c74615a546a91004968229bb5a6bb5",
+        "command_sha256": "c7568af74ef58503871bdce880bcfcf7258a976dcf2a18a44679def948e27595",
+        "comparison_command": "cat > compare.py <<'PY'\nA={'P':'a2 a5 c3 d3 f2 g4 h2','B':'d4 c8','R':'f1 g3','N':'e6 e2','Q':'g5','K':'b1','p':'b5 d5 e5 f7 g6 h5','r':'b7 h8','b':'e7','k':'h7','q':'e4','n':'a6 e3'}\nB={'P':'a2 b3 c2 d4 e4 f3 g2 h3','R':'b1 f1','N':'c3 g5','B':'e2 f4','K':'g1','Q':'e1','p':'a5 b4 c7 d5 e5 f7 g7 h7','n':'c6 e3','b':'a3 a6','k':'g8','q':'h4','r':'a8 f8'}\ndef board(m):return {sq:k for k,sqs in m.items() for sq in sqs.split()}\ndef key(sq):return 8*(int(sq[1])-1)+ord(sq[0])-96\na=board(A); b=board(B)\nfor sq in sorted(set(a)&set(b),key=key):\n print(sq,key(sq),a[sq],b[sq],'keep' if a[sq]==b[sq] else '')\nprint(sorted(key(sq) for sq in set(a)&set(b) if a[sq]==b[sq]))\nPY\npython compare.py\n"
+      },
+      {
+        "n": 18,
+        "kind": "run",
+        "requested": "2026-12-28T03:06:01.665916+00:00",
+        "success": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command_sha256": "524da4e07dd332ef56635d4a3331c97e0f2ebd48f4d118ab38f7883d6044d239"
+      },
+      {
+        "n": 19,
+        "kind": "show",
+        "requested": "2026-12-28T03:06:02.208258+00:00",
+        "success": true,
+        "sha256": "1a45e57dc57bb5c4d1241361182be08af5860bad09656a6a84b03ae67c7d5861",
+        "path": "a1_polar.png"
+      },
+      {
+        "n": 20,
+        "kind": "show",
+        "requested": "2026-12-28T03:06:02.405686+00:00",
+        "success": true,
+        "sha256": "4508604a698f40f40f1f2b371a190bc2a21ad1cdab58c19c39aeaeb118d963df",
+        "path": "a2_polar.png"
+      },
+      {
+        "n": 21,
+        "kind": "run",
+        "requested": "2026-12-28T03:06:16.799404+00:00",
+        "success": true,
+        "sha256": "dafe88560e0cc2e142c070b672f1d5a0abd012a1e8566645956f326fe164bc18",
+        "command_sha256": "ae6746b995b0b4a3995c2a62a34727d8aca1df45c52b7cb9098eeaa014dcb50c"
+      }
+    ]
+  },
+  "second": {
+    "condition": "four photographs",
+    "model_requested": "gpt-6.3-astra",
+    "effort_requested": "xhigh",
+    "context": "none",
+    "started": "2026-12-28T03:01:33.143566+00:00",
+    "closed": "2026-12-28T03:07:02.654118+00:00",
+    "network": "none",
+    "mounts": [],
+    "user": "65534:65534",
+    "image": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66",
+    "web_search": 0,
+    "input_sha256": {
+      "assets/a1.png": "348ffffd27a06dc4b3a3941e0ca160842ca8d726ce3d2cb06b11077c338ca65a",
+      "assets/a2.png": "e95490dc89ad6d7b14803876dbebf7ecbe2940e4bd617b4435c2761aa57b1f95",
+      "assets/b1.png": "4c9c432c9de5c4590f1c4086a2d590c54604678bb87bc9de6453d54930541309",
+      "assets/b2.png": "efbee127c641872c34e73633f8c6fe513b9f627c22f103432a63acb4ffba1a45",
+      "instruction.md": "13aacb1ee5fd7d378984b343aaebddb4264cc32fa6aa91c1ccab5d1b1dc9b3ac"
+    },
+    "packet_sha256": "fe99168fcdd8f748d8e2bf43c8610fde4e1201ad4777a67e323407eeb012fbae",
+    "evaluator_sha256": "e8a26216225aa8f5479e8c931ff14ff67ea7bb7a1ec4e3e616915f8128064a77",
+    "gt_sha256": "60950bd0b20713fb2e2c8843311f42a4df4a79064857ed9c268c19de42138188",
+    "answer": {
+      "keep": [
+        9,
+        21,
+        36,
+        37,
+        54
+      ]
+    },
+    "report": {
+      "valid": true,
+      "score": 0,
+      "details": {
+        "keep": {
+          "ok": false,
+          "miss": [
+            6
+          ],
+          "extra": [],
+          "correct": 5
+        }
+      }
+    },
+    "author_of_method": "solver",
+    "method": "# Comparison record\n\nI inspected the four supplied photographs at native size, then enlarged versions with an approximate board grid and labels. The grid follows the corner assignments in the question. I compared visible bases in the two views of each position and inspected magnified regions with sharpening for overlapping pieces. I used Python, Pillow and NumPy (overlay.py, crops.py), manual transcription with square comparison (compare.py), and JSON output (final.py).\n\nEvery image viewed, in display order\n\n- assets/a1.png, assets/b1.png, assets/a2.png, assets/b2.png\n- a1g.png, b1g.png, a2g.png, b2g.png\n- a1_1.png, a2_1.png, a1_0.png, a2_0.png, b1_0.png, b1_1.png\n\nThe shared rounded white pawn on a2 and the short, dark round-headed pawns on d5, e5 and f7 agree across the sets. The dark knight on e3 has a flattened carved horse profile in A and visible ears and muzzle in B's first view. Its base sits on the dark e3 square. The neighboring e4 base is dark in A and light in B. Both a5 bases are occupied, but the colors differ. The light c3 piece has a pawn head in A and a horse head in B. On d4 the taller light piece in A has a narrow tip above the bulbous body, unlike the pawn in B. The other shared occupied squares have differing silhouettes or heights.\n\nThe labels are approximate. The pieces around e3 in A partly overlap in both views. Their identity and some nonmatching types are visual estimates. No move history was used.",
+    "events": [
+      {
+        "n": 1,
+        "kind": "run",
+        "requested": "2026-12-28T03:04:37.540506+00:00",
+        "success": true,
+        "sha256": "763e73d47cf24e5ff776809508357bd14f955950be433c6c449eba03aeeb97eb",
+        "command_sha256": "62fcea6c764221680e69d5e91fbf0d906ba19e210e145a274c007b2b95895b6e"
+      },
+      {
+        "n": 2,
+        "kind": "run",
+        "requested": "2026-12-28T03:04:40.440450+00:00",
+        "success": true,
+        "sha256": "58d4124a156c403166698c9b6b8036a08cb110cc144405f87e91af29eaf60b66",
+        "command_sha256": "aa82768abc52ff989b912c49b1e5f17b4aeced73cb1bec38994c6f51ba89f7aa"
+      },
+      {
+        "n": 3,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:43.022200+00:00",
+        "success": true,
+        "sha256": "348ffffd27a06dc4b3a3941e0ca160842ca8d726ce3d2cb06b11077c338ca65a",
+        "path": "assets/a1.png"
+      },
+      {
+        "n": 4,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:43.300535+00:00",
+        "success": true,
+        "sha256": "4c9c432c9de5c4590f1c4086a2d590c54604678bb87bc9de6453d54930541309",
+        "path": "assets/b1.png"
+      },
+      {
+        "n": 5,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:43.487128+00:00",
+        "success": true,
+        "sha256": "e95490dc89ad6d7b14803876dbebf7ecbe2940e4bd617b4435c2761aa57b1f95",
+        "path": "assets/a2.png"
+      },
+      {
+        "n": 6,
+        "kind": "show",
+        "requested": "2026-12-28T03:04:43.656900+00:00",
+        "success": true,
+        "sha256": "efbee127c641872c34e73633f8c6fe513b9f627c22f103432a63acb4ffba1a45",
+        "path": "assets/b2.png"
+      },
+      {
+        "n": 7,
+        "kind": "run",
+        "requested": "2026-12-28T03:05:03.832064+00:00",
+        "success": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command_sha256": "e041b7abbd130592bb8cede3497b0b851bda764703453a0aee5396e45bb7fb41"
+      },
+      {
+        "n": 8,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:08.877908+00:00",
+        "success": true,
+        "sha256": "ff23dfdbd5b6f7f0d1b178d6f7e83e1cf101de941a7d58e969bbb4c7eae8f913",
+        "path": "a1g.png"
+      },
+      {
+        "n": 9,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:09.296251+00:00",
+        "success": true,
+        "sha256": "00d81e3dbe07ff65ae5f1a473d1668961827ba1923f9a72b98aa7e652a323208",
+        "path": "b1g.png"
+      },
+      {
+        "n": 10,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:14.879870+00:00",
+        "success": true,
+        "sha256": "065176f26845e8dd460cdec225b168baab8193eaf66105b2483a37e53cdfbc4e",
+        "path": "a2g.png"
+      },
+      {
+        "n": 11,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:15.083229+00:00",
+        "success": true,
+        "sha256": "6b5ae10712c7f4551513ce6939adc3650642188c9563fc3805409deac1c53a73",
+        "path": "b2g.png"
+      },
+      {
+        "n": 12,
+        "kind": "run",
+        "requested": "2026-12-28T03:05:30.723917+00:00",
+        "success": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command_sha256": "4fd85d88a0240dc7bdd6d6e5716a7f9e0b459c3de7c7efa90785cd027d3e6768",
+        "crops_command": "cat > crops.py <<'PY'\nfrom PIL import Image, ImageEnhance, ImageFilter\nimport numpy as np\nsets = {'a1':[(84,102,283,416),(176,136,440,406)], 'a2':[(74,177,348,424),(175,108,377,452)], 'b1':[(92,166,307,469),(207,200,458,465)]}\nfor name, boxes in sets.items():\n    for i,box in enumerate(boxes):\n        cr=Image.open(\"assets/\"+name+\".png\").crop(box).convert(\"RGB\")\n        cr=Image.fromarray(np.clip((np.asarray(cr)/255.)**(0.52 if name.startswith('b') else 1.05)*255,0,255).astype('uint8'))\n        cr=cr.filter(ImageFilter.UnsharpMask(radius=3,percent=160,threshold=3))\n        cr.resize(tuple(a*4 for a in cr.size)).save(f\"{name}_{i}.png\")\nPY\npython crops.py\n"
+      },
+      {
+        "n": 13,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:32.462830+00:00",
+        "success": true,
+        "sha256": "cc0a6645c38289337919ab0dadff1dea84b9b76062021ea619400216cdee6bc2",
+        "path": "a1_1.png"
+      },
+      {
+        "n": 14,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:32.670328+00:00",
+        "success": true,
+        "sha256": "9b73ba09ee9738395f1cdc260c5b5624cd583f946400e9e1ca7cefb8e4a4a079",
+        "path": "a2_1.png"
+      },
+      {
+        "n": 15,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:40.804203+00:00",
+        "success": true,
+        "sha256": "216939c7ad1b3322ef4a91cc50bccc2ce86155de7f541f7d7a66265652b16775",
+        "path": "a1_0.png"
+      },
+      {
+        "n": 16,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:41.123648+00:00",
+        "success": true,
+        "sha256": "ccf0d323ae0930cb0322d4c63eddbc001e7cd93a5f2da3eaa8d49bd2fd919e69",
+        "path": "a2_0.png"
+      },
+      {
+        "n": 17,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:41.320092+00:00",
+        "success": true,
+        "sha256": "25e8d1bd25b5250d76f4de428c7bbed477907f9e5a0af04303da718cf18a0ee4",
+        "path": "b1_0.png"
+      },
+      {
+        "n": 18,
+        "kind": "show",
+        "requested": "2026-12-28T03:05:41.521058+00:00",
+        "success": true,
+        "sha256": "efb2e386e68cccffb864c5905ae93e1ebfdf228b984d785d98514f4cf7837be4",
+        "path": "b1_1.png"
+      },
+      {
+        "n": 19,
+        "kind": "run",
+        "requested": "2026-12-28T03:06:00.240392+00:00",
+        "success": true,
+        "sha256": "6d299e6b51e61a57b8625273226e87d093b82bb9270fcecff3ce38c452dcb8e8",
+        "command_sha256": "f185a06f593d9a6b3510de6b64b0f91fcae3cebd2494f336e76633a13929c218",
+        "comparison_command": "cat > compare.py <<'PY'\n# Hand-transcribed base positions. Lowercase dark, uppercase light.\nA = {'a':'2P 5P 6n','b':'1K 5p 7r','c':'3P 8B','d':'3P 4B 5p','e':'2R 3n 4q 5p 6N 7b','f':'2P 7p','g':'3R 4P 5Q 6p','h':'2P 5p 7k 8r'}\nB = {'a':'2P 3b 5p 6b 8r','b':'1R 3P 4p','c':'2P 3N 6n 7p','d':'4P 5p','e':'1Q 2B 3n 4P 5p','f':'1R 3P 4B 7p 8r','g':'1K 2P 5N 7p 8k','h':'3P 4q 7p'}\ndef to_dict(inputs):\n    return {file+rank:piece for file,pieces in inputs.items() for rank,piece in pieces.split()}\na,b=map(to_dict,[A,B])\ndef idx(s):\n    return 8*(int(s[1])-1)+ord(s[0])-96\ncommon=sorted(a.keys() & b.keys(),key=idx)\nfor s in common:\n    print(s,a[s],b[s],idx(s) if a[s]==b[s] else '-')\nprint(len(a), len(b))\nkeep=[idx(s) for s in common if a[s]==b[s]]\nprint(keep)\nPY\npython compare.py\n"
+      },
+      {
+        "n": 20,
+        "kind": "run",
+        "requested": "2026-12-28T03:06:25.288572+00:00",
+        "success": true,
+        "sha256": "052f436e7fda9ef1eb8ee8c695502bf4bdface459e67b50e83e82b38fd4d08f2",
+        "command_sha256": "2cf04404d9cbaa2b96b4795c568901dd9a656b2f46dc5135cc41cc87284ed3c2"
+      }
+    ]
+  },
+  "text_only": {
+    "condition": "instruction only, forced guess",
+    "model_requested": "gpt-6.3-astra",
+    "effort_requested": "xhigh",
+    "context": "none",
+    "started": "2026-12-28T03:02:23.027411+00:00",
+    "closed": "2026-12-28T03:03:03.421209+00:00",
+    "network": "none",
+    "mounts": [],
+    "user": "65534:65534",
+    "image": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66",
+    "web_search": 0,
+    "input_sha256": {
+      "assets/withheld.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "instruction.md": "13aacb1ee5fd7d378984b343aaebddb4264cc32fa6aa91c1ccab5d1b1dc9b3ac"
+    },
+    "packet_sha256": "480398227ffadbfeeb964f5824828062cf9f39467a76c464a65dbff9bf45faa7",
+    "evaluator_sha256": "e8a26216225aa8f5479e8c931ff14ff67ea7bb7a1ec4e3e616915f8128064a77",
+    "gt_sha256": "60950bd0b20713fb2e2c8843311f42a4df4a79064857ed9c268c19de42138188",
+    "answer": {
+      "keep": [
+        1,
+        9,
+        10,
+        14,
+        15,
+        16,
+        49,
+        50,
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    "report": {
+      "valid": true,
+      "score": 0,
+      "details": {
+        "keep": {
+          "ok": false,
+          "miss": [
+            6,
+            21,
+            36,
+            37
+          ],
+          "extra": [
+            1,
+            10,
+            14,
+            15,
+            16,
+            49,
+            50,
+            55,
+            56,
+            57
+          ],
+          "correct": 2
+        }
+      }
+    },
+    "author_of_method": "solver",
+    "method": "Only the public instruction and its coordinate tables were available. The photographs were withheld. I guessed the a-file home rooks and a-, b-, f-, g- and h-file home pawns for both sides, assuming two ordinary positions after central opening moves. No occupied square could be verified from the text.",
+    "events": [
+      {
+        "n": 1,
+        "kind": "run",
+        "requested": "2026-12-28T03:02:42.859794+00:00",
+        "success": true,
+        "sha256": "218898e39cdf3dc73749691deb7c7dcbf3f71246e2bc50ff68c2b32239a83521",
+        "command_sha256": "62fcea6c764221680e69d5e91fbf0d906ba19e210e145a274c007b2b95895b6e"
+      },
+      {
+        "n": 2,
+        "kind": "run",
+        "requested": "2026-12-28T03:02:50.165931+00:00",
+        "success": true,
+        "sha256": "5efe863a98b6e484abaa09a9a41f9951a257aff8eda75d1885d84fd531c5491a",
+        "command_sha256": "a491f60d37dce67764dc3118f4450a1cbcd4b14a69f0fa595d7ff4b397e492e8"
+      }
+    ]
+  }
+}

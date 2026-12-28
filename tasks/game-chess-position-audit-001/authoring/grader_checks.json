@@ -1,0 +1,18 @@
+{
+  "rejected_via_test_sh": 34,
+  "accepted_reversed": true,
+  "subset_tests": 8192,
+  "winners": 1,
+  "permutations": 720,
+  "appended": 64,
+  "replacements": 384,
+  "nonvisual": {
+    "empty": 0,
+    "all": 0,
+    "both_starting_armies": 0,
+    "home_pawn_ranks": 0,
+    "four_corners": 0
+  },
+  "answer_space_given_cardinality": 74974368,
+  "answer_space_even_given_same_side_and_cardinality": 1716
+}

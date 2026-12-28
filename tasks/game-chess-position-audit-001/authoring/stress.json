@@ -1,0 +1,1441 @@
+{
+  "baseline": {
+    "best": [
+      6
+    ],
+    "residual": 1.5973,
+    "margin": 11.2366,
+    "second": 7,
+    "phases": {
+      "a1": [
+        6,
+        171
+      ],
+      "a2": [
+        108,
+        174
+      ],
+      "b1": [
+        115,
+        212
+      ],
+      "b2": [
+        60,
+        181
+      ]
+    },
+    "decision": {
+      "keep": [
+        6,
+        9,
+        21,
+        36,
+        37,
+        54
+      ]
+    },
+    "full_transcriptions": 8
+  },
+  "allowance_px": {
+    "anchors_0_grid_0": {
+      "best": [
+        6
+      ],
+      "residual": 6.251,
+      "margin": 10.1342,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_0_grid_2": {
+      "best": [
+        6
+      ],
+      "residual": 6.251,
+      "margin": 8.9504,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_0_grid_4": {
+      "best": [
+        6
+      ],
+      "residual": 6.251,
+      "margin": 7.7667,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_0_grid_6": {
+      "best": [
+        6
+      ],
+      "residual": 6.251,
+      "margin": 6.5829,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_2_grid_0": {
+      "best": [
+        6
+      ],
+      "residual": 3.9241,
+      "margin": 11.2773,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_2_grid_2": {
+      "best": [
+        6
+      ],
+      "residual": 3.9241,
+      "margin": 10.0935,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_2_grid_4": {
+      "best": [
+        6
+      ],
+      "residual": 3.9241,
+      "margin": 8.9098,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_2_grid_6": {
+      "best": [
+        6
+      ],
+      "residual": 3.9241,
+      "margin": 7.7261,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_4_grid_0": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 12.4204,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_4_grid_2": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_4_grid_4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 10.0529,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_4_grid_6": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 8.8692,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_6_grid_0": {
+      "best": [
+        6
+      ],
+      "residual": 0.0,
+      "margin": 12.8339,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_6_grid_2": {
+      "best": [
+        6
+      ],
+      "residual": 0.0,
+      "margin": 11.6502,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_6_grid_4": {
+      "best": [
+        6
+      ],
+      "residual": 0.0,
+      "margin": 10.4664,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "anchors_6_grid_6": {
+      "best": [
+        6
+      ],
+      "residual": 0.0,
+      "margin": 9.2827,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    }
+  },
+  "landmark_dropout": {
+    "a1_drop_0": {
+      "best": [
+        6
+      ],
+      "residual": 0.0,
+      "margin": 9.2051,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a1_drop_1": {
+      "best": [
+        6
+      ],
+      "residual": 1.3039,
+      "margin": 9.0664,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a1_drop_2": {
+      "best": [
+        6
+      ],
+      "residual": 0.0,
+      "margin": 8.7378,
+      "second": 14,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a2_drop_0": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a2_drop_1": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a2_drop_2": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "without_a1_calibration": {
+      "best": [
+        6
+      ],
+      "residual": 0.0,
+      "margin": 8.7378,
+      "second": 14,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "without_a2_calibration": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    }
+  },
+  "crest_shift_px": {
+    "a1_-4_-4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 9.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a1_-4_4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.9095,
+      "second": 5,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a1_4_-4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 9.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a1_4_4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.9095,
+      "second": 5,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a2_-4_-4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a2_-4_4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a2_4_-4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "a2_4_4": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    }
+  },
+  "pixel_perturbation_fixed_clicks": {
+    "gray": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "mild_blur": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 10.6448,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          172
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          59,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "jpeg_65": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 10.6448,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          172
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "gamma_0.8": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 10.6448,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          172
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "gamma_1.25": {
+      "best": [
+        6
+      ],
+      "residual": 1.5973,
+      "margin": 11.2366,
+      "second": 7,
+      "phases": {
+        "a1": [
+          6,
+          171
+        ],
+        "a2": [
+          108,
+          174
+        ],
+        "b1": [
+          115,
+          212
+        ],
+        "b2": [
+          60,
+          181
+        ]
+      },
+      "decision": {
+        "keep": [
+          6,
+          9,
+          21,
+          36,
+          37,
+          54
+        ]
+      },
+      "full_transcriptions": 8
+    },
+    "blank": {
+      "error": "No usable board lattice"
+    }
+  },
+  "summary": {
+    "allowance_px": {
+      "same_unique_decision": 16,
+      "count": 16,
+      "min_margin": 6.5829
+    },
+    "landmark_dropout": {
+      "same_unique_decision": 8,
+      "count": 8,
+      "min_margin": 8.7378
+    },
+    "crest_shift_px": {
+      "same_unique_decision": 8,
+      "count": 8,
+      "min_margin": 9.2366
+    },
+    "pixel_perturbation_fixed_clicks": {
+      "same_unique_decision": 5,
+      "count": 5,
+      "min_margin": 10.6448
+    }
+  }
+}

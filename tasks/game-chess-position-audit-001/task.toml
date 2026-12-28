@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+  { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/game-chess-position-audit-001"
+version = "0.1.0"
+description = "Find the occupied squares shared by two photographed chess positions under multi-view occlusion, matching both side and piece type."
+keywords = ["vle", "chess", "multi-view", "occlusion", "board-state", "D08"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+face_policy = "strict_zero_face"
+audio_removed = true
+modality = "multi_image"
+domain = "D08 Games & Magic"
+capability = "II. Hyper-Capacity"
+source_platform = "Hugging Face"
+source_id = "felixfabricius/robot-chess-commentator-squares"
+source_license = "CC-BY-4.0"
+reward_rule = "Binary exact set match of occupied square IDs with the same type and side in both layouts. No duplicates."
+image_count = 4
+image_resolution = "560x564,508x575,521x607,503x579"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
