@@ -1,0 +1,95 @@
+{
+  "accessed_utc": "2026-12-27",
+  "files": [
+    {
+      "path": "curule1/calib.txt",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule1/calib.txt",
+      "length": 171,
+      "sha256": "3fffd3725d9ab1b6cb616940aaa7e51bcc8f5020f93945c74cb70f44f584002e"
+    },
+    {
+      "path": "curule1/disp0.pfm",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule1/disp0.pfm",
+      "length": 8294423,
+      "sha256": "e491b32be0a5fd7ea832440487bc95ca7e19878565cbcce974389b5f4de88323"
+    },
+    {
+      "path": "curule1/disp1.pfm",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule1/disp1.pfm",
+      "length": 8294423,
+      "sha256": "4cc98e23a50b6869cb147494ec7ae68d53ea7866fde160e1a111d1421846b06d"
+    },
+    {
+      "path": "curule1/im0.png",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule1/im0.png",
+      "length": 2873841,
+      "sha256": "fe486aa8ce54375b27f2d8301fc1523abbcbc36cccacfb16a7c530ecc38f06c7"
+    },
+    {
+      "path": "curule1/im1.png",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule1/im1.png",
+      "length": 2816153,
+      "sha256": "53a8f628ed6df0b78d833cf14ab33311108f2e03231ea20cb0b2f580ffffaece"
+    },
+    {
+      "path": "curule2/calib.txt",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule2/calib.txt",
+      "length": 171,
+      "sha256": "d30eb102a75ebddb7e071c157142d7b1a57110f848205452ee1557f4cf822cb1"
+    },
+    {
+      "path": "curule2/disp0.pfm",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule2/disp0.pfm",
+      "length": 8294423,
+      "sha256": "505d78bc4d0a18e881cae095a05bd99ea2d78973729c09e8dc007332d43e14a9"
+    },
+    {
+      "path": "curule2/disp1.pfm",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule2/disp1.pfm",
+      "length": 8294423,
+      "sha256": "2c0aefc21357957a5faafc55299b7e56d19b0bb1d4356fe8aa13798a18c99220"
+    },
+    {
+      "path": "curule2/im0.png",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule2/im0.png",
+      "length": 2948541,
+      "sha256": "0dfee12d3f03afd23621ac50711c1239f248c26742a4884598f8c49b2fc5d71a"
+    },
+    {
+      "path": "curule2/im1.png",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule2/im1.png",
+      "length": 2925629,
+      "sha256": "f93b93b446f0da963f06ae609d6145092df92550d728b84932879a459c6a3726"
+    },
+    {
+      "path": "curule3/calib.txt",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule3/calib.txt",
+      "length": 171,
+      "sha256": "a7c8583fc8ee9b514e85976b5cf0461df7bd8adbf8ca5fc095b902d05a2e7d6c"
+    },
+    {
+      "path": "curule3/disp0.pfm",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule3/disp0.pfm",
+      "length": 8294423,
+      "sha256": "a07e1f65e479ac8091f77fd31ba5487dfc05cfacc476861b921cb7a988ef4080"
+    },
+    {
+      "path": "curule3/disp1.pfm",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule3/disp1.pfm",
+      "length": 8294423,
+      "sha256": "bff712e6cec06ae00a3ebff6f1f32f2fc2e49609734f9e5a07374153bec5f287"
+    },
+    {
+      "path": "curule3/im0.png",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule3/im0.png",
+      "length": 2967105,
+      "sha256": "fb2ff88ffa773efb6aec8fd3a75a30ede11e80827c025f0e096bb73764ad28e4"
+    },
+    {
+      "path": "curule3/im1.png",
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2021/data/curule3/im1.png",
+      "length": 2958518,
+      "sha256": "f760be274750fe2ba2895438869fac64efd83fe36c90352150b37434bfea05c9"
+    }
+  ]
+}

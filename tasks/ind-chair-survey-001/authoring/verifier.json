@@ -1,0 +1,18 @@
+{
+  "valid_subsets": 32768,
+  "accepted": 1,
+  "malformed_or_missing": 29,
+  "order_reversed_pass": true,
+  "prompt_rules": 469,
+  "prompt_exact": 0,
+  "public_sha256": {
+    "instruction.md": "34d6637070b1f6552771415070ba90d13e9de1f144ee8353fec4d5e7285627b5",
+    "assets/AL.png": "aaff5f15025c87838be61b677914d5d4bfba42842d6e0637f12ef2c0939d4e63",
+    "assets/AR.png": "18d47633712db750d3913ef5fbd47710a48f7aaec6c79e4c3c73e46f32fb6bd3",
+    "assets/BL.png": "3df7427174e8fce0cc1e81d15f478dbf942fb2d9d4493fc5ff63c896f95be473",
+    "assets/BR.png": "5333001ea9e16b1d3b291962aad5d6bdd18d86efebc3f59461ad395173dff1bd",
+    "assets/CL.png": "c4da2429cf31ec6af4bcde44f32e8735a6e28cead4cfb1caf1b8b8b210ee89ba",
+    "assets/CR.png": "b8d03c6afe86ed2497299fa5eb86cdca522dbcaaaa5643d3115a108133c07e45",
+    "assets/sites.png": "4dc5d081586f350df13c9ce17906ad9fb724ceb2ebb8fce7fb6da5671890084f"
+  }
+}

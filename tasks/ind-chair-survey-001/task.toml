@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/ind-chair-survey-001"
+version = "0.1.0"
+description = "Merge inspection sites on a folding chair across three stereo stations with unknown relative poses and self-occlusion."
+keywords = ["vle", "industrial-inspection", "stereo", "registration", "occlusion", "D04"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+face_policy = "strict_zero_face"
+audio_removed = true
+modality = "multi_image"
+domain = "D04 Industrial Engineering"
+capability = "III. Super-Decoding"
+source_platform = "Middlebury Stereo Datasets"
+source_id = "2021/curule1,curule2,curule3"
+source_license = "Middlebury Stereo Datasets express permission to use and publish images and disparity maps (see NOTICE)"
+reward_rule = "Exact unordered set of other sites in the seed component under the 210 mm inclusive 3D link rule. Duplicate IDs are invalid."
+image_count = 7
+image_resolution = "1920x1080,1920x1080,1920x1080,1920x1080,1920x1080,1920x1080,2880x2160"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
