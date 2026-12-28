@@ -1,7 +1,8 @@
 {
   "packet_sha256": "152174c5b5bd3fcba7be029984ee5fe258ff20946005d69ad547b5313ae4873a",
+  "tested_instruction_sha256": "34d6637070b1f6552771415070ba90d13e9de1f144ee8353fec4d5e7285627b5",
   "image_digest": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66",
-  "note": "Identical public instruction and seven images throughout. Fresh tool containers had no network and no mounts. Model inference was remote. The requested backend build and reasoning budget cannot be independently verified from the containers.",
+  "note": "These trials used the earlier prompt. The current title and opening paragraphs changed. The seven images, geometric rule, answer schema, ground truth and verifier are unchanged. Fresh tool containers had no network and no mounts. Model inference was remote. The requested backend build and reasoning budget cannot be independently verified from the containers.",
   "astra": {
     "start": "2026-12-27T17:23:12.684373+00:00",
     "end": "2026-12-27T17:26:47.139484+00:00",

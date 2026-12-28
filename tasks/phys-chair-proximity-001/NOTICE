@@ -22,9 +22,9 @@ https://www.cs.middlebury.edu/~schar/papers/datasets-gcpr2014.pdf
 The six photographs were re-encoded without peripheral metadata. The
 guide uses grayscale crops of the photographs with added site markers.
 The camera values come from the corresponding calibration files.
-The survey scenario, annotations, grouping rule, cross-station
-registration and scoring are local benchmark adaptations. They do not
-represent an inspection by Middlebury College or the dataset authors.
+The site annotations, 210 mm proximity rule, cross-station registration
+and scoring were created for this benchmark. The original dataset
+provides the photographs, calibration and structured-light disparities.
 The review sheet in authoring/ shows enlarged, annotated crops from
 the same six views. No camera or source IDs are embedded in the
 solver-facing images.

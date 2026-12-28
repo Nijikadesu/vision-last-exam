@@ -1,6 +1,12 @@
-# Why do the inspection records belong together?
+# Recovering 3D proximity under occlusion
 
-A technician needs a single follow-up list for sites that are close in space. Using the surface of a nearer slat in place of the recorded surface can split the list halfway through. The chair and captures are real. The inspection protocol, randomized site IDs, 210 mm grouping rule and follow-up request are a benchmark scenario. No claim is made that 210 mm is an industry standard.
+A stereo pair can show the same patch of wood in one eye and a foreground slat at its projected position in the other. The images come from three stations with unknown relative poses. To decide which points are close, a solver must relate measurements made in different camera frames and determine which surface each mark identifies.
+
+## Why use a proximity graph?
+
+A common rotation or translation changes every coordinate while preserving every distance. Asking for one connected component lets solvers choose any common frame and any reconstruction method. The 210 mm threshold lies in the gap between the longest measured edge (173.54 mm) and the closest unlinked pair (250.73 mm). It converts continuous measurements into a discrete question with room for reconstruction error.
+
+Only site 9 links directly to site 15. Site 13 is about 715 mm from site 15, yet a chain of six short links connects them. Every link crosses stations. Testing only distances to the seed misses five members. Assigning a point to the wrong surface can break the chain even when the traversal itself is correct. This makes it possible to diagnose a spatial error by replaying the same grouping rule with one depth changed.
 
 ## Solvability reason
 
@@ -43,7 +49,9 @@ The [control results](controls.json) compare the same sites under these changes.
 
 [Verifier audit](verifier.json) enumerates every subset excluding the seed. Exactly one of 32,768 is accepted, or one of 5,005 if told the size. The 469 distinct prompt-only guesses enumerate photo subsets with common rank cuts and consecutive ID runs. None pass. These rules provide a finite text-only baseline. The script also exercises the shell entry point on missing and malformed files, duplicate keys, invalid IDs and a permutation of the correct set.
 
-## What separated the two completed trials?
+## Evidence from the earlier wording
+
+The blind trials used the [earlier prompt](https://github.com/Nijikadesu/vision-last-exam/blob/1ec6e27749fbf2388f1e6ec41ac7638efdea2b1e/tasks/ind-chair-survey-001/instruction.md). The new title and opening paragraphs ask the geometry question directly. All seven images, site IDs, camera parameters, the inclusive 210 mm rule, seed, answer schema, ground truth and verifier are unchanged. The model results below refer to the earlier wording. The verifier audit above uses the current prompt.
 
 The Astra xhigh trial recovered the full group. It fitted local patches at sites 1, 3 and 13 after inspecting the disparity maps. For site 1, independent fits in C and B gave 73.84 and 73.32 pixels of disparity in CL. The Flash trial identified an approximately 1,345 mm surface consistent with BL and BR but discarded it as occluded in C. An occluder in CR can leave the seat visible in CL. Its final depth choice of 1,020 mm put site 1 on the nearer layer. The separate CLI interruption produced no usable answer.
 

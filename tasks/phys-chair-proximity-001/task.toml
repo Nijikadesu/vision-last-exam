@@ -5,17 +5,17 @@ artifacts = [
 ]
 
 [task]
-name = "vle/ind-chair-survey-001"
+name = "vle/phys-chair-proximity-001"
 version = "0.1.0"
-description = "Merge inspection sites on a folding chair across three stereo stations with unknown relative poses and self-occlusion."
-keywords = ["vle", "industrial-inspection", "stereo", "registration", "occlusion", "D04"]
+description = "Recover the 3D proximity group of a marked point from three stereo pairs with unknown relative poses and occlusions."
+keywords = ["vle", "geometric-optics", "stereo", "multi-view-geometry", "occlusion", "3d-proximity", "D01"]
 
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 face_policy = "strict_zero_face"
 audio_removed = true
 modality = "multi_image"
-domain = "D04 Industrial Engineering"
+domain = "D01 Physical Sciences"
 capability = "III. Super-Decoding"
 source_platform = "Middlebury Stereo Datasets"
 source_id = "2021/curule1,curule2,curule3"

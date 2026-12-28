@@ -1,8 +1,8 @@
-# Merge inspection sites from overlapping stereo surveys
+# Recover 3D proximity from multiple stereo views
 
-A furniture workshop has recorded 16 surface sites on the folding chair on the left. The chair and scene stayed fixed. Three stereo stations saw the scene from different angles. Each site was logged in just one photo.
+Six photographs show the same stationary scene from three stereo stations. The guide marks 16 surface points (sites) on the folding chair on the left. Each site is marked in just one view.
 
-The workshop groups nearby sites for follow-up. Link two sites if the straight-line **3D Euclidean distance between their physical positions is at most 210 mm**. Links can cross gaps, pass through wood and join different slats. Group membership is transitive. Find **every other site** in the group containing site **15**.
+Find **every other site** connected to site **15** by a chain of 3D proximity links. Link two sites if the straight-line **3D Euclidean distance between their physical positions is at most 210 mm**. Links can cross gaps, pass through wood and join different slats. Group membership is transitive, so a site can belong to the group even if it is more than 210 mm from site 15.
 
 ## Photographs and site guide
 
