@@ -10,6 +10,7 @@ from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
 LIMIT = 8192
+SITE_COUNT = 74
 
 
 def reference():
@@ -26,7 +27,7 @@ def reference():
     seed = labels[0, sy, sx]
     path = labels[z, y, x] == seed
     archive = survey[y, x] == meta["instance"]
-    if not seed or len(x) != 75 or not path.any() or not np.array_equal(archive, path):
+    if not seed or len(x) != SITE_COUNT or not path.any() or not np.array_equal(archive, path):
         raise RuntimeError("Disagreement between source IDs and seed connectivity")
     return set((np.flatnonzero(path) + 1).tolist())
 
@@ -49,7 +50,7 @@ def submitted(path):
     if type(doc) is not dict or set(doc) != {"join"}:
         raise ValueError("Invalid fields")
     ids = doc["join"]
-    if type(ids) is not list or not all(type(x) is int and 1 <= x <= 75 for x in ids):
+    if type(ids) is not list or not all(type(x) is int and 1 <= x <= SITE_COUNT for x in ids):
         raise ValueError("Invalid point")
     if len(ids) != len(set(ids)):
         raise ValueError("Repeated point")

@@ -29,5 +29,11 @@
   "last_k": 0,
   "oracle": 1,
   "reversed": 1,
-  "limit": 1
+  "limit": 1,
+  "id_75": 0,
+  "new_28_only": 0,
+  "old_answer": 0,
+  "missing_68": 0,
+  "swap_68_for_28": 0,
+  "below_limit": 1
 }

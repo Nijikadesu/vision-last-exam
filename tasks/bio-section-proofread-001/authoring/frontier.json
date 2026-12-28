@@ -1,10 +1,11 @@
 {
-  "protocol": "Independent fresh Codex agents with the requested model and effort. Only the English instruction and public assets were supplied to the solver in an offline Docker workspace. Local shell and image tools were available. The grader was run separately after collection. Settings are recorded by the harness, not independently attested by a model provider.",
+  "protocol": "One fresh Codex agent with no conversation history. The solver received only the original English instruction and public assets for the 74-site revision in an offline Docker workspace. The harness recorded the requested model and reasoning effort. The evaluator ran after answer collection.",
   "model": "GPT-6.3 Astra",
   "reasoning_effort": "xhigh",
   "web_search": 0,
   "docker_network": "none",
   "host_mounts": [],
+  "docker_image_id": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66",
   "task_file_sha256": {
     "assets/section01.png": "588c9c62beec914f46bcf4dd4f184e70d74e7331dd360d660baff2fc45b16d68",
     "assets/section02.png": "60dc49aff334e5e347695238f51d0c1e669235d91780b2af0a8f079b2cfc180d",
@@ -38,24 +39,26 @@
     "assets/section30.png": "33fef733e4f3fcf6a8d22649540a8f32ea9c610b2aa1823f7130625a72b3cc91",
     "assets/section31.png": "ff64c369a0c12eccc00f1cb816adef77abbb3392987078eddb3cf7ce838e49fd",
     "assets/seed.png": "de8ea75a92add53a3ebf2e115f9c1a287681894386d89d18de8f02f975a63c1a",
-    "assets/sites.csv": "c6e8c66e33a9dea7c9abc7552268865e861469366d25095846d7b3259e36985c",
-    "instruction.md": "a4d5c97bc2e8b541078694e27edc0fd602f3d3bf24131dc70e232f0454115b12"
+    "assets/sites.csv": "ad86f9beef057822a4227deec2c2bcfeaaacde4afa114e55706cd649f930a327",
+    "instruction.md": "84768a0daf9dd5f906f61dc5c95d7d85b497d57824bfdc5de271bb3b73637051"
   },
   "grader_file_sha256": {
-    "evaluate.py": "85bab287226b6693027d4c6b328e9e4e710d6ce987f28325a54a65d518fd97af",
-    "gt.json": "6dca2c677897564288228e6ad82cd09e4910a9e8fae91d555bf068758f513dd3",
+    "evaluate.py": "b4a100e2aa4e370a3ec503b03c6777edcd766e8143dd4e823c78928215e7285b",
+    "gt.json": "913a77aff8453f2017dfbba563862c3bf6ef4dacf7f230fa1b7e59b5a35a8933",
     "tissue.npz": "3c9a833fcc9995830ae813b512320adbdc43c436da9e469cf461bb702949141d"
   },
   "submitted_task": {
     "trials": 1,
-    "input_archive_sha256": "0d23309dbc148f7d9af9b519eb6d3f166a585f25bec5a0881c45c376fa42da95",
-    "started_utc": "2026-12-27T05:42:31.389695+00:00",
-    "collected_utc": "2026-12-27T05:47:33.225829+00:00",
+    "input_archive_sha256": "f30053c8f06574e2ae348fd3e445b3c8ce2b7624a2ff34378e2038658694dec1",
     "inputs_unchanged": true,
     "public_file_count": 34,
-    "shell_calls": 13,
-    "image_displays": 23,
-    "distinct_display_names": 22,
+    "started_utc": "2026-12-28T05:08:21.615173+00:00",
+    "last_tool_utc": "2026-12-28T05:11:23.839272+00:00",
+    "collected_utc": "2026-12-28T05:11:41.611692+00:00",
+    "shell_calls": 12,
+    "image_displays": 33,
+    "distinct_display_names": 33,
+    "failed_tools": 0,
     "answer": {
       "join": [
         13,
@@ -63,46 +66,17 @@
         74
       ]
     },
+    "answer_sha256": "8e00ca190473963cdd430e5fe1ebcbe471bad230e50b61425b26208485f3da35",
     "report": {
       "valid": true,
       "score": 0,
       "correct": 3,
       "missed": [
-        28,
         68
       ],
       "spurious": []
     },
-    "observations": "The solver used the dark oval above the myelin band, point overlays, section montages, orthogonal cuts and contrast-adjusted crops. It traced the main profile into the neck on 13 and the right branch on 15. It rejected 49 and missed both returns through section 08. The submitted JSON was valid and graded normally."
-  },
-  "contact_sheet_control": {
-    "trials": 1,
-    "input_archive_sha256": "87a01f4915f307addee369be691318b1ebc2c2db9905807cd6bdd8e03a4f04a2",
-    "started_utc": "2026-12-27T06:00:13.013014+00:00",
-    "collected_utc": "2026-12-27T06:05:34.977072+00:00",
-    "inputs_unchanged": true,
-    "public_file_count": 44,
-    "shell_calls": 11,
-    "image_displays": 42,
-    "distinct_display_names": 42,
-    "answer": {
-      "join": [
-        13,
-        17,
-        74
-      ]
-    },
-    "report": {
-      "valid": true,
-      "score": 0,
-      "correct": 3,
-      "missed": [
-        28,
-        68
-      ],
-      "spurious": []
-    },
-    "additional_images": "Diagnostic only. Ten overlapping four-section contact sheets show all 31 sections and all 30 adjacent pairs. The solver displayed all ten. The original 34 files and grader are unchanged.",
-    "observations": "The solver inspected the junctions and ran path searches within individual sections. The same omissions persisted. Full-field display alone does not establish attention at a given location. The two returns also have the smallest erosion margins, so the trial does not separate visual sensitivity from 3D path integration."
+    "observations": "The solver followed the main profile to site 74 and traced sites 13 and 17 via sections 13 and 15. It examined the labelled survey, montages, depth cuts and two curved strips. It excluded 49 and 60. The only omission was site 68.",
+    "display_evidence": "The solver displayed all of section 12 with point labels. The enlarged montage of sections 07-12 included the narrow passage near (316, 430) on 08. Its crop covered x in [245, 390) and y in [255, 485), ending above site 68 at (286, 491). The log establishes display coverage. It cannot distinguish missed local evidence from failure to integrate the return across sections."
   }
 }

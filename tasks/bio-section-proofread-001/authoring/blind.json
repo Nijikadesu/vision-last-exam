@@ -1,4 +1,5 @@
 {
+  "scope": "Historical 75-site pilot at 439b40e. Uses the original IDs and input hashes. Excluded from the 74-site evaluation.",
   "protocol": "One isolated input-only trial. Fresh context. Local Python and image tools allowed. Model and effort are the requested Codex settings.",
   "model": "GPT-6.3 Astra",
   "reasoning_effort": "high",

@@ -13,6 +13,8 @@ from scipy import ndimage as nd
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "environment/assets"
+# Omit the low-contrast left return from the survey only. Keep its voxels.
+EXCLUDED_XY = (132, 295)
 
 
 def load(zf, name):
@@ -55,9 +57,13 @@ def verify(path):
         assert not png.info and np.array_equal(image, np.asarray(png))
     with (ASSETS / "sites.csv").open() as f:
         sites = list(csv.DictReader(f))
-    assert [int(p["id"]) for p in sites] == list(range(1, 76))
+    assert [int(p["id"]) for p in sites] == list(range(1, 75))
     points = [(int(p["x"]), int(p["y"])) for p in sites]
-    assert sorted(survey(labels[11])) == sorted(points)
+    candidates = list(survey(labels[11]))
+    assert len(candidates) == len(set(candidates)) == 75
+    candidates.remove(EXCLUDED_XY)
+    assert sorted(candidates) == sorted(points)
+    assert points[27] == (600, 161)  # Former site 75 fills the vacated ID.
     meta = json.loads((ROOT / "tests/gt.json").read_text())
     assert [list(p) for p in points] == meta["xy"] and meta["section"] == 12
     x, y = meta["seed_xy"]
@@ -73,13 +79,15 @@ def verify(path):
         assert np.array_equal(volume[11], packed["survey"])
     assert np.array_equal(np.asarray(Image.open(ROOT / "solution/review.png")) > 0, mask[11])
     route = json.loads(Path(__file__).with_name("paths.json").read_text())
+    assert sorted(map(int, route["paths"])) == route["full"]
+    assert [i for i, (u, v) in enumerate(points, 1) if mask[11, v, u]] == route["full"]
     for erosion in range(7):
         use = mask if not erosion else np.stack([nd.distance_transform_edt(m) > erosion for m in mask])
         cc = nd.label(use)[0]
         origin = cc[0, y, x]
         assert origin > 0
         ids = [i for i, (u, v) in enumerate(points, 1) if cc[11, v, u] == origin]
-        expected = route["full"] if erosion <= 4 else ([13, 17, 68, 74] if erosion == 5 else [13, 17, 74])
+        expected = route["full"] if erosion <= 5 else [13, 17, 74]
         assert ids == expected
         print("Interior radius >", erosion, "pixels:", ids)
     planar = [nd.label(m)[0] for m in mask]
@@ -87,6 +95,9 @@ def verify(path):
         regions = []
         witness = record["witness"]
         assert record["z"] == [p["z"] for p in witness]
+        steps = np.diff(record["z"])
+        assert len(steps) == len(record["adjacent_xy_area"])
+        assert np.count_nonzero(np.diff(steps)) == record["direction_changes"]
         for point in witness:
             comp = planar[point["z"] - 1]
             idx = comp[point["y"], point["x"]]
@@ -99,7 +110,7 @@ def verify(path):
         for site, region in ((route["main"], regions[0]), (int(key), regions[-1])):
             u, v = points[site - 1]
             assert region[v, u]
-    print("Verified 31 raw crops, seed, all 75 sites, archived masks, paths and seven erosion settings.")
+    print("Verified 31 raw crops, seed, 74 survey sites, archived masks, paths and seven erosion settings.")
 
 
 if __name__ == "__main__":

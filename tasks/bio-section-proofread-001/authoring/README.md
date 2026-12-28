@@ -6,9 +6,11 @@ This task models a single split correction in a manual connectomics workflow. A 
 
 Follow the pale profile immediately above the dark myelin band on section 01. Its changing outline and the dark inclusion toward its right end provide landmarks into section 12. Inspect the full membrane boundary and look on both sides in depth before joining two profiles. A close projection through an intervening membrane is insufficient.
 
-The hidden trace has five surveyed members. The main one is 74. Site 13 attaches via section 13. The right branch leading to 17 turns at 15. The left branch leading to 28 turns at 08. Reaching 68 from 74 first requires going through section 13 into the smaller profile at 12 and then back through 08. This last path changes depth direction twice. Compare the continuous boundaries along these routes against the tempting but separate profile at 49. The coordinates in paths.json are for checking the raw sections. An interior witness is a landmark in one connected profile, not a straight-line interpolation to the next landmark.
+The four surveyed members are 13, 17, 68 and 74. Follow the main profile to 74. On section 13 a narrow strip descends along the left edge of the dark band to the smaller profile containing site 13 on section 12. The right branch to site 17 turns at section 15. Check the intervening boundaries near sites 49 and 60.
 
-The set reachable from the main survey profile using only sections 01–12 is {28, 74}. With just 12–31 it is {13, 17, 74}. Even combining the two answers misses 68. The hidden reference can establish this fact about the archived partition. It does not make every membrane decision equally obvious to a reader. The supplied oracle uses a privileged survey trace for CI and is not a blind reconstruction.
+To trace site 68, start at 74 on section 12, turn on 13 and return to the smaller profile at site 13. Follow this profile through sections 11, 10 and 09 to the upper end of the narrow passage on 08 near (325, 414). Inspect the two sides of this passage as it widens below (316, 430). Return through the lower profile on 09 and continue to (286, 491) on 12. The coordinates in `paths.json` mark interior landmarks. Check the outline between entry and exit on each section before switching layers.
+
+From the main survey profile, sections 01–12 alone reach {74}. Sections 12–31 alone reach {13, 17, 74}. Their union misses 68. The archived partition establishes these reachability results. The oracle reads the archived survey mask for CI. Visual review uses the original sections.
 
 ## Reproduce the archived labels
 
@@ -20,13 +22,15 @@ python3 authoring/check_source.py /path/to/snemi.zip
 
 Use the Zenodo archive in NOTICE. The script checks its published MD5, both training TIFFs, all public crops, the seed and all sampled points. In original zero-based indices the crop is z [0,31), y [384,1024), x [384,1024). Survey section 12 is original plane 11. The process stays inside this crop over the supplied depth. Its archived instance ID is 20. Every surveyed ID agrees between six-neighbour connectivity from the seed and the original survey labels. This determines one set without a boundary tolerance.
 
-For each instance on the survey plane, consider its eight-connected planar regions with at least 425 pixels and an inscribed radius of at least ten pixels. Use the first maximum of the Euclidean distance transform in row-major order and retain locations at least 28 pixels from the crop edge. Shuffle point IDs independently of membership. All 75 locations can be reconstructed without knowing the target ID. This sampling rule is separate from the three-dimensional connectivity test.
+For each instance on the survey plane, consider its eight-connected planar regions with at least 425 pixels and an inscribed radius of at least ten pixels. Use the first maximum of the Euclidean distance transform in row-major order and retain locations at least 28 pixels from the crop edge. This produces 75 candidate locations before visual screening.
 
-The script also checks every planar component and shared pixel count on the recorded return paths. Cutting away the first four pixels of each in-plane boundary still gives the same five members. At radius five the link to 28 breaks, and at six the link to 68 also breaks. These are sensitivity checks on the archive. No erosion is applied in scoring.
+The revised survey omits (132, 295), formerly site 28. At the left return on section 08, the dark band near (212, 295) and (227, 295) made the membrane boundary difficult to resolve. This is an explicit review exclusion after sampling. The original shuffled site 75 at (600, 161) now occupies ID 28, and all other retained IDs stay fixed. Only the list of queried coordinates changed. The volume, seed and expert labels are intact. All 74 listed points are scored.
+
+The script also checks every planar component and shared pixel count on the recorded return paths. The same four members remain connected after excluding pixels within five pixels of each in-plane boundary. At radius six the link to 68 breaks. These are sensitivity checks on the archive. No erosion is applied in scoring.
 
 ## Why a one-way trace fails
 
-Run `python3 authoring/check_returns.py` from this task folder with NumPy and SciPy. This check contracts each four-connected section profile into one vertex. Two vertices on adjacent sections share an edge when their interiors share a pixel. Searching this graph while retaining the previous depth direction gives the minimum number of reversals from the seed. Site 74 needs none, 13 and 17 each need one, and 28 and 68 each need two. This checks necessity on the archived partition. It does not recover the partition from the public images.
+Run `python3 authoring/check_returns.py` from this task folder with NumPy and SciPy. This check contracts each four-connected section profile into one vertex. Two vertices on adjacent sections share an edge when their interiors share a pixel. Searching this graph while retaining the previous depth direction gives the minimum number of reversals from the seed. Site 74 needs none, 13 and 17 each need one, and 68 needs two. The script also checks all 31 depth restrictions in `paths.json`. This checks necessity on the archived partition. It does not recover the partition from the public images.
 
 ## Comparison and controls
 
@@ -34,8 +38,12 @@ Run `python3 authoring/check_returns.py` from this task folder with NumPy and Sc
 
 The [crop ledger for #4](https://github.com/2018cx/vision-last-exam/blob/522e38672414657add95eb331dbb1cc787618d55/tasks/bio-serial-neurite-correspondence-001/authoring/provenance/selection_ledger.json) gives three source boxes. Pairwise intersection with our box yields 19 × 36 × 36, 1 × 286 × 286 and 0 voxels respectively. In total 106,420 of our 12,697,600 source voxels overlap (0.84%). No intersection includes our survey plane or any voxel in the seeded component. These are related tasks with shared source data.
 
-Uniformly guessing a five-element set even given the hidden count succeeds in 1 of 17,259,390 cases. Empty, all, first-five and last-five submissions fail. The complete set in reverse order passes. See `controls.json` for grader checks.
+Even given the hidden count, a uniformly random four-site set succeeds in 1 of 1,150,626 cases. Run `python3 authoring/check_controls.py` to replay the 37 cases in `controls.json`, all 24 correct orderings, all 74 single-site membership changes and the raw oracle output through `tests/test.sh`.
 
 ## Isolated trials
 
-The submission evidence is the `submitted_task` record in [frontier.json](frontier.json). The exact instruction, all 33 public assets, and the three grading files were individually matched to the frozen GPT-6.3 Astra xhigh run. It returned a valid edit with three correct sites and missed the two requiring two reversals. A separate diagnostic added ten full-field contact sheets and reproduced the same omissions. That run used an augmented packet. Neither display logs nor the connectivity proof distinguish a missed visual cue from failure to integrate it across sections. The earlier pilot in [blind.json](blind.json) used high effort and is excluded from the xhigh evidence.
+[frontier.json](frontier.json) records one fresh GPT-6.3 Astra xhigh trial on the 74-site task. The offline container had no network or host mounts. All 34 input files and three grader files matched the frozen hashes. The solver returned a valid set of three sites, 13, 17 and 74. It missed only 68 and scored 0 without any false joins.
+
+The solver displayed the full survey and a threefold enlargement of sections 07–12 covering the narrow passage on 08. That enlargement ended above the location of site 68. The logs do not establish whether the solver missed a local cue or failed to integrate the return across sections.
+
+The [high-effort pilot](blind.json) and the [previous xhigh run](https://github.com/vision-last-exam/vision-last-exam/blob/439b40e7dbff88d309997cb2ae759e0b072595fd/tasks/bio-section-proofread-001/authoring/frontier.json) used the previous 75-site survey. They are historical comparisons only.

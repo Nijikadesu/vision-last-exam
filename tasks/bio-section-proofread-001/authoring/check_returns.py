@@ -60,7 +60,18 @@ def main():
         turns = {k: best[v] for k, v in sites.items() if v in best}
         assert sorted(turns) == reference[name]
         print(name, turns)
-    assert turns == {13: 1, 17: 1, 28: 2, 68: 2, 74: 0}
+    assert turns == {13: 1, 17: 1, 68: 2, 74: 0}
+    # Each restriction starts at the main profile on the survey section.
+    for field, bounds in [
+        ("deleting_first", [(n, n, len(planes) - 1) for n in range(1, z + 1)]),
+        ("limiting_last", [(n, 0, n - 1) for n in range(z + 1, len(planes) + 1)]),
+    ]:
+        reachable = {}
+        for n, lo, hi in bounds:
+            best = minimum_turns(graph, pivot, lo, hi)
+            reachable[str(n)] = sorted(k for k, v in sites.items() if v in best)
+        assert reachable == reference[field], field
+        print(field, len(reachable), "depth limits verified")
 
 
 if __name__ == "__main__":
