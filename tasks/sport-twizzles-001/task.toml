@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-twizzles-001"
+version = "0.1.0"
+description = "Match four silent ice dance performances to the partners' combined technical calls for synchronized twizzles."
+keywords = ["vle", "sport", "ice-dance", "synchronized-twizzles", "partner-tracking"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "YouTube"
+source_id = "NITeNpyF9_4,5tMQIKx9pEE,jH_vPY3jE6E,XkPPnXNVVXY"
+source_license = "YouTube-Standard-Academic-Research"
+face_policy = "public_broadcast_exception"
+audio_removed = true
+video_resolution = "1920x1080"
+video_fps = 25
+video_duration_sec = 88.0
+video_fps_by_clip = [25.0, 25.0, 25.0, 25.0]
+video_frames_by_clip = [550, 550, 550, 550]
+reward_rule = "The four clip IDs must map bijectively to the four supplied W/M technical calls and match every final protocol row exactly."
+
+[agent]
+timeout_sec = 5400
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

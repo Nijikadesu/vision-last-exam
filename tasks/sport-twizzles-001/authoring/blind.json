@@ -1,0 +1,2382 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "image": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66",
+  "web_search": 0,
+  "network": "none",
+  "mounts": [],
+  "uid": 65534,
+  "cpus": 4,
+  "memory_gib": 4,
+  "tools": [
+    "run",
+    "show"
+  ],
+  "max_calls": 140,
+  "clock_seconds": 1800,
+  "per_run_seconds": 150,
+  "output_chars": 14500,
+  "max_image_edge": 1800,
+  "max_image_bytes": 3800000,
+  "cli": "Codex CLI 0.180.0-alpha.5.1",
+  "inference": "remote",
+  "execution": "Offline Docker, no host shell or file viewer exposed",
+  "up_interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": [],
+  "code_execution": true,
+  "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+  "public_sha256": {
+    "V1.mp4": "0802fa90470fd74a6bda9ea63c3e28f82054989cc3707edf989d3531227c9817",
+    "V2.mp4": "a38e1e7bf2a029660d872514880a5330df58ed34e4ff0b01ee0b9b39878f986d",
+    "V3.mp4": "3e00c63e1edb69892570c660e563d6923fe601dfcb356694c4c57bd49ed83c36",
+    "V4.mp4": "680483d4011aef2d27f5f8bc602378fc113c2dadf598c9cc08c3dc01ea510301",
+    "instruction.md": "a57734f69751c357497ee33175eaae1f69b4fa9c34bc3989152adb3ec3b23ee5"
+  },
+  "verifier_sha256": {
+    "gt.json": "9f0655904579297eb764990692f47d2ce9e0f3caea7d52d57d94a45a883f1af9",
+    "evaluate.py": "a5afef2613f27e01e64e73c0472059b76f3443747dade4c6cf5d77bdb8406f5f",
+    "test.sh": "c4d03fb34f5afe10fed373e7610fdfd48a93ac9c880fd3b5e9810003d10202d3"
+  },
+  "policy": "Two fresh visual trials on one frozen packet. Keep both outcomes. One instruction-only control excluded from the visual result. Grade after submission without feedback.",
+  "preflight": "An initial CLI configuration denied tool access before the instruction could be read in each session. Zero container calls. No attempts after task access were replaced.",
+  "trials": [
+    {
+      "id": "first",
+      "context": "fresh",
+      "instruction_only": false,
+      "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+      "wrapper_prompt_sha256": "6c5603cddc1f3790055867059a3bd4c42c25e4c10c488d9f938774b4946311bf",
+      "initial_files": [
+        "V1.mp4",
+        "V2.mp4",
+        "V3.mp4",
+        "V4.mp4",
+        "instruction.md"
+      ],
+      "inputs_unchanged": true,
+      "started_utc": "2026-12-30T05:01:45+00:00",
+      "seconds_from_first_call": 938.3,
+      "run_calls": 36,
+      "show_calls": 84,
+      "images_delivered": 81,
+      "nonzero_exit_calls": [
+        2
+      ],
+      "image_sha256_sequence_digest": "c2047fece78edd3dbd1cb63bef9535eba9ae2ed43a73b745cd6242546034b0e2",
+      "submission_sha256": "9f0655904579297eb764990692f47d2ce9e0f3caea7d52d57d94a45a883f1af9",
+      "answer": {
+        "V1": "SyTwW+SyTwM4",
+        "V2": "SyTwW4+SyTwM1",
+        "V3": "SyTwW4+SyTwM4",
+        "V4": "SyTwW1+SyTwM4"
+      },
+      "missed": [],
+      "reward": 1,
+      "valid_format": true,
+      "correct": 4,
+      "total": 4,
+      "finished_utc": "2026-12-30T05:17:24.136+00:00",
+      "closed_utc": "2026-12-30T05:17:36.600028+00:00",
+      "author_of_method": "solver",
+      "method": "# Twizzle measurements\n\nI inspected all four supplied videos at 25 fps, with frames numbered 0–549. I used 24 overview images per clip, cropped sequences every three frames, then one- and two-frame intervals for the skates and transitions. The images are in `views/`. `review.py` rebuilds them.\n\nI counted returns to approximately the same facing, checking the skating foot between returns. Each row of `passes1.jpg` through `passes4.jpg` shows one required twizzle. The numbers below are frame samples, not panel rotation counts.\n\n| Clip | First | Second | Third | Inferred W / M |\n|---|---|---|---|---|\n| V1 | 54, 68, 81, 94, 108 | 312, 324, 335, 347, 359 (M) | 394, 410, 421, 432, 444 | No level / 4 |\n| V2 | 52, 72, 85, 97, 110 | 317, 327, 338, 349, 360 | 396, 412, 424, 436, 448, 459 (last M only) | 4 / 1 |\n| V3 | 69, 81, 93, 105, 117 | 246, 258, 270, 282, 295 | 313, 324, 334, 345, 356 | 4 / 4 |\n| V4 | 130, 145, 156, 167, 178, 188, 202 (M continues) | 300, 310, 320, 329, 339, 350 | 380, 393, 403, 414, 424 | 1 / 4 |\n\n## Close checks\n\n- **V1** — In `w1b*` and `issue1`, W leans out after about two full returns in the second twizzle. She takes support on the left around 340 and back on the right around 345, dragging the other toe through about 351. I counted two recovery steps. M keeps turning.\n- **V2** — In `compare`, `m2c*`, `w2c*` and `extra2`, M pitches onto the front of his blade around 424–428. W changes feet near 450, M near 460. Both changed near 445 in V1. M's free leg swings wide again at 489–493. His exact credited count is uncertain.\n- **V3** — The individual `m3*` and `w3*` crops show four or more turns apiece in each group. M opens slightly earlier in the first, after four returns.\n- **V4** — The view overlaps near 170. In `issue4` and `cross4*`, W swings her leg out at 188–190 while M turns again. A brief scrape is unclear. She holds the edge, then glides on both feet around 200–207. I saw no second distinct recovery step. Both complete at least four turns in each later group.\n\nThe levels are best matches among the supplied codes. `check.py` verified unique keys, exact code usage, UTF-8 JSON and the byte limit.",
+      "events": [
+        {
+          "n": 1,
+          "kind": "run",
+          "requested": "2026-12-30T05:01:45.848+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "d24d1137794d8e842ce5ecd80d90095203fae342911d649136f4eb92641e835c",
+          "command_sha256": "e01c40ecf131c05a3537895f144390886be93a45b4ca36e2a40223387063fb55"
+        },
+        {
+          "n": 2,
+          "kind": "run",
+          "requested": "2026-12-30T05:01:49.053+00:00",
+          "exit_code": 127,
+          "response": "text",
+          "sha256": "53e5c884bce127525065388d516f0aa8b495a2fe55049e7e2dae958fef09f6da",
+          "command_sha256": "29c2afb062ab341a84c92a1443bd5b917feb87dfe0a248ced6198a7bb4931be0"
+        },
+        {
+          "n": 3,
+          "kind": "run",
+          "requested": "2026-12-30T05:01:52.323+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "dd4f76909d38f24fbb92299988a2d95bb10c14ffc03114048b16c1811bba38da",
+          "command_sha256": "22e6931e2bebb87456ce7a094a65ff3970ca21ea6e7d0f23e567ea26e42d602e"
+        },
+        {
+          "n": 4,
+          "kind": "run",
+          "requested": "2026-12-30T05:02:01.521+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "7fe14eb64285039e9222b5beee97154e3b466a90d2635f5bba95da4a5687a6b4",
+          "command_sha256": "6df182889f4fbc20451d195d1e0529d4038461b32e6ccb98cb09986f4f33c88e"
+        },
+        {
+          "n": 5,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:08.237+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "38e83589ada83ecbc542d3caf1a00130d1423bbd57f9798d3d65532a4d1c74dc",
+          "path": "views/V1.jpg"
+        },
+        {
+          "n": 6,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:09.215+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8bb9e70fe33ffaaff95b7047fa941c6d29d15230574ccc4983035ea6730ad823",
+          "path": "views/V2.jpg"
+        },
+        {
+          "n": 7,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:10.176+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0a37df0b50e334d04242c8db300466625dea129ad7964d3ef806295d6800deb4",
+          "path": "views/V3.jpg"
+        },
+        {
+          "n": 8,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:11.160+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7945d7438d64fcc4c6319797ab063c94abd8d63261c6131b735f84e25504475f",
+          "path": "views/V4.jpg"
+        },
+        {
+          "n": 9,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:18.354+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0a37df0b50e334d04242c8db300466625dea129ad7964d3ef806295d6800deb4",
+          "path": "views/V3.jpg"
+        },
+        {
+          "n": 10,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:19.352+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7945d7438d64fcc4c6319797ab063c94abd8d63261c6131b735f84e25504475f",
+          "path": "views/V4.jpg"
+        },
+        {
+          "n": 11,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:24.375+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7945d7438d64fcc4c6319797ab063c94abd8d63261c6131b735f84e25504475f",
+          "path": "views/V4.jpg"
+        },
+        {
+          "n": 12,
+          "kind": "run",
+          "requested": "2026-12-30T05:03:02.524+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "ccc6f01793e0e09181165518903a8778fbadcdfb85d873288af7599f7a98b350"
+        },
+        {
+          "n": 13,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:09.904+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "706bcf6c034fe7e142678f8011b145fca9cc285db29242df29582cb7ec077fe1",
+          "path": "views/10.jpg"
+        },
+        {
+          "n": 14,
+          "kind": "run",
+          "requested": "2026-12-30T05:03:15.637+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "0adbbddb01f621df1ac58456ec7da3fc8638e3b8b93347f5d38e4e44e99d0f02",
+          "command_sha256": "50af73ec9e0c9c03379acb1947b3e2aabede3bb1dc1615ea39330d4f13facd0c"
+        },
+        {
+          "n": 15,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:16.353+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "a571f7251661b31b93e656ec7b57bc2a0f28812b0632dbd26989696c22b76b4c",
+          "path": "views/s10.jpg"
+        },
+        {
+          "n": 16,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:21.985+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "4cefe4f9a83cf7829d7826a73630a9558f456765fc73d75224c7768356a4612e",
+          "path": "views/s11.jpg"
+        },
+        {
+          "n": 17,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:22.705+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "ade49edb3735938650ab1050978ce2cbe312850a19df4dfa8636a9a45abb8d92",
+          "path": "views/s12.jpg"
+        },
+        {
+          "n": 18,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:29.557+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e2e71b1e6db865048b448d03b906df0d05a230d54717a951c3c1986846100169",
+          "path": "views/s13.jpg"
+        },
+        {
+          "n": 19,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:30.305+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "695f6242436aabb5cb63aedd5eadd67e6b7127b80f95a297111eb4b2c69d5e3d",
+          "path": "views/s20.jpg"
+        },
+        {
+          "n": 20,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:35.490+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "292a9d805b330688a96e1e7d635ef54f8c698205ebf6d5f59329bf82e092a266",
+          "path": "views/s21.jpg"
+        },
+        {
+          "n": 21,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:36.269+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "456e52b44b213dda9f218dbb7887ae29341a963953da56426153c308709c8639",
+          "path": "views/s22.jpg"
+        },
+        {
+          "n": 22,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:42.408+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "528585cbe9797a53a72edd3bbe6337585cf1ecbc26f99f0cc6888c105b3e2e1f",
+          "path": "views/s23.jpg"
+        },
+        {
+          "n": 23,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:43.230+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "71e9b6d438389c656ccafdd04e8f1f2ad88e4e719227621b78a1fba3f575a79c",
+          "path": "views/s30.jpg"
+        },
+        {
+          "n": 24,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:51.691+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "1309c79dbee1f2a78e9eb94705b38da650af5c3043acdc43b78002f09115d54a",
+          "path": "views/s31.jpg"
+        },
+        {
+          "n": 25,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:52.468+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "15450650a7244d42a09e1e8907e03d49f6619851e0377356ce35e3f5d80a6f85",
+          "path": "views/s32.jpg"
+        },
+        {
+          "n": 26,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:59.234+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "361ece29fdf22e794a2a568a7f1d33143b1d476dec6c7a1d41c2089babc77102",
+          "path": "views/s40.jpg"
+        },
+        {
+          "n": 27,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:00.015+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "6f8139df001901d46bd5558780aac9df7eb528de7efe6933282dce5979cd550c",
+          "path": "views/s41.jpg"
+        },
+        {
+          "n": 28,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:07.993+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "84392032cac56d0ee6835e078a0d96f8b22631c16f29b7e2337b5730a62f96f2",
+          "path": "views/s42.jpg"
+        },
+        {
+          "n": 29,
+          "kind": "run",
+          "requested": "2026-12-30T05:04:16.632+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "25affbfc5b6d7edfc7032c2a8a5ea8f924b5ef3c3da4b528dfe3a7c43762c7c4",
+          "command_sha256": "c7774bed6ad6e3dc64cc3ef05f57ecf04b96bb3e26483d309932b78f43d51700"
+        },
+        {
+          "n": 30,
+          "kind": "run",
+          "requested": "2026-12-30T05:04:32.748+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "157cbaf6bb7f6f6cc46798050c570302489be9996efdab0ebb2d61dae7c27675"
+        },
+        {
+          "n": 31,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:34.200+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "83ecc8a6f0cdfe916e377224429d7a11fe8d4fe70b1740cde2c26f9cff3a8181",
+          "path": "views/m3b.jpg"
+        },
+        {
+          "n": 32,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:40.425+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e303fd77b92459625f5471fecd1f236cb73667d732b787521f82b41812165e15",
+          "path": "views/m3a.jpg"
+        },
+        {
+          "n": 33,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:41.229+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e635a507af528eab1ceffc730c15771b702757721ecb1d9240d4e85481d8b936",
+          "path": "views/m3c.jpg"
+        },
+        {
+          "n": 34,
+          "kind": "run",
+          "requested": "2026-12-30T05:04:52.218+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "b9128f7ca98962777cccf1467d21fab07ad9ab59199fd5b399732ed7e51b7959"
+        },
+        {
+          "n": 35,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:53.640+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0608d3f3dd34f906a82c4bbe7e6d48469a320bcaa901a39b94f74af0f55e2610",
+          "path": "views/w3a.jpg"
+        },
+        {
+          "n": 36,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:54.460+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0facf993e3b8e69e003ecc23a5e3e3d15a64e25cfc86ebcc627bc27f8280153d",
+          "path": "views/w3b.jpg"
+        },
+        {
+          "n": 37,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:10.230+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7444a46f837d126215d5fbe1e173bfdd9de25ceed5f5be42d63f7b83ed0ab387",
+          "path": "views/w3c.jpg"
+        },
+        {
+          "n": 38,
+          "kind": "run",
+          "requested": "2026-12-30T05:05:25.470+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "20a4cb392c14a5d6ddd1bc6c44caded0208322a9632f2c1ad40947d3979e663c"
+        },
+        {
+          "n": 39,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:28.476+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "04fc7a4b7b4a5ba76441dac6da4b75616ca5871c74268c8d18dd7e52611ef985",
+          "path": "views/m4a.jpg"
+        },
+        {
+          "n": 40,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:39.527+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "86b79828470404bcb432a14d3e1130087b58c577dd06f273bf573b34e99fae1a",
+          "path": "views/w4a.jpg"
+        },
+        {
+          "n": 41,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:48.527+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "c420a61ceb45448b1542c370b9381db70a8f8f6503d565343832479a52568d04",
+          "path": "views/m4b.jpg"
+        },
+        {
+          "n": 42,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:49.323+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "44f34cb7d31dae4f5c7268c56fb676065016e367c73850a005755e6dfec8390e",
+          "path": "views/w4b.jpg"
+        },
+        {
+          "n": 43,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:57.976+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "706bcf6c034fe7e142678f8011b145fca9cc285db29242df29582cb7ec077fe1",
+          "path": "views/m4c.jpg"
+        },
+        {
+          "n": 44,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:58.783+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "706bcf6c034fe7e142678f8011b145fca9cc285db29242df29582cb7ec077fe1",
+          "path": "views/w4c.jpg"
+        },
+        {
+          "n": 45,
+          "kind": "run",
+          "requested": "2026-12-30T05:06:05.870+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "976f4d6256735540421fc8708c79135a009a764bef2a8b3861dd99553bf05e11"
+        },
+        {
+          "n": 46,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:06.213+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "5aaaaae05bf8691cf6acbd7a843142a2cfb0ca25f5ea11e694f823f582561f56",
+          "path": "views/sm4c.jpg"
+        },
+        {
+          "n": 47,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:06.904+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "98639185c875078bb1c6d6ed375c511d6bcd62c2d3bb32612695e45b454d867b",
+          "path": "views/sw4c.jpg"
+        },
+        {
+          "n": 48,
+          "kind": "run",
+          "requested": "2026-12-30T05:06:22.198+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "09bc513e94406d774f304165983bc08d233ff847501a6590cb8f45c7b25d3a32"
+        },
+        {
+          "n": 49,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:24.152+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "d0feb69533b9e569cc74264e5b961e850ef12a7cea05527a581db8e6464ba1ba",
+          "path": "views/m2c0.jpg"
+        },
+        {
+          "n": 50,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:24.997+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e1f432281d312c55257fd02d76806a763e8d15171ece6a2fd0307fe1d08b807a",
+          "path": "views/m2c1.jpg"
+        },
+        {
+          "n": 51,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:33.999+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "3bb085a7b2c9eaf384cca23391561e9822dff2ad00136a68a4f268cc4c2af53a",
+          "path": "views/w2c0.jpg"
+        },
+        {
+          "n": 52,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:34.836+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "fcc7dae56916e4f0d51408a49935462b6cc799a60c918cd8dd944dc2d7040fb8",
+          "path": "views/w2c1.jpg"
+        },
+        {
+          "n": 53,
+          "kind": "run",
+          "requested": "2026-12-30T05:06:50.091+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "ad28c455026d2fa815ef2b21dc0c790d36cbebad5b141595b2c9bb3e92aff17c"
+        },
+        {
+          "n": 54,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:52.310+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b3f15f812af6bba7edbd6f9dca536ecf90e983a0e61c09d081bb97b97d0e4a45",
+          "path": "views/w1b0.jpg"
+        },
+        {
+          "n": 55,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:53.087+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "92265efb755ca83fd3c9639c48d7aba244267ed19b1db094e89dd39b933b5b22",
+          "path": "views/w1b1.jpg"
+        },
+        {
+          "n": 56,
+          "kind": "run",
+          "requested": "2026-12-30T05:07:03.426+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "ec82d86cd1e9744e371c8098b3cacb9b9e41a3d14fb3e6e5d6a04f6f19b3d6c2"
+        },
+        {
+          "n": 57,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:04.163+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "2f5d128e322602bdc518e95142ff3e49cadaf82be7ba596d77c3af369dc8c9e0",
+          "path": "views/w4end.jpg"
+        },
+        {
+          "n": 58,
+          "kind": "run",
+          "requested": "2026-12-30T05:07:28.484+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "ccb3d2fbd4def5f4fcd369669ad13f3cd2d5f8f69972e95bd73626a3dc15f6a2"
+        },
+        {
+          "n": 59,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:30.164+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7744aab2405425da67daea8dc7c893955a4f8b964a403ea4263b0a3b0ea7d793",
+          "path": "views/m2b0.jpg"
+        },
+        {
+          "n": 60,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:30.787+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "9072677e69a03d9ffea629c5af8df8b0fc67b620fe5e86797e0f68d6cbd296d0",
+          "path": "views/m2b1.jpg"
+        },
+        {
+          "n": 61,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:38.953+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e5c1d101ae03a587f9edf0fb3d4241eeefc171c3300d3f627054b3568e3a8598",
+          "path": "views/m2a.jpg"
+        },
+        {
+          "n": 62,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:56.802+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "1c443dab5fd0a8b30a3c1cf34438d84c0ee0d4bfc3bf1c16558dafc31790ca2f",
+          "path": "views/m1b0.jpg"
+        },
+        {
+          "n": 63,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:57.578+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8737e420061e27693f31b90875e8416e3224c8ec31fcdd3cd54bda6778b5e201",
+          "path": "views/m1b1.jpg"
+        },
+        {
+          "n": 64,
+          "kind": "run",
+          "requested": "2026-12-30T05:08:13.405+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "99dafd2d99ad6958cca23cecfd46d0441c79e1ddbdf4b67113d3df57d36c5afe"
+        },
+        {
+          "n": 65,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:14.689+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "a46fa4fb01117b2139bb606bf3b0d79adc9dfbee4ba68cbe3c937d7180d2deed",
+          "path": "views/issue1.jpg"
+        },
+        {
+          "n": 66,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:15.278+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "3c24dda6f7a27edf17aa29a9e19ad5b992d6df64b09564f87951176e0aba7e1c",
+          "path": "views/issue4.jpg"
+        },
+        {
+          "n": 67,
+          "kind": "run",
+          "requested": "2026-12-30T05:08:33.630+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "e062357a0813d6a7abac77c222b92103888510601b9fecb9c598aa2a726b97b8"
+        },
+        {
+          "n": 68,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:34.858+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "1545a5355c2e355f59d3429f167880ceb4dbd1ea3194edf25e2aa8317112164c",
+          "path": "views/firstM4.jpg"
+        },
+        {
+          "n": 69,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:35.683+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "4c9ed3caf31adb60713e9b5522f9014da1775113ebdf7a6dd1994cee7ad1b2bc",
+          "path": "views/thirdW4.jpg"
+        },
+        {
+          "n": 70,
+          "kind": "run",
+          "requested": "2026-12-30T05:08:50.352+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "696ebf1be3e843a870927b1b0fbb2caf938aa51bf936e6c756b57b8cec959c5a"
+        },
+        {
+          "n": 71,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:51.340+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0e891b5478ebb4166bf856ed2c9eb36e48c8a24e1b83b1f7457dd10cf418c7fe",
+          "path": "views/cover4.jpg"
+        },
+        {
+          "n": 72,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:52.198+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b989ba3f06f341a5997019fb2f20b4f498c5fb67b89a0beab5fd570208a2773d",
+          "path": "views/jump4.jpg"
+        },
+        {
+          "n": 73,
+          "kind": "run",
+          "requested": "2026-12-30T05:09:05.852+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "25affbfc5b6d7edfc7032c2a8a5ea8f924b5ef3c3da4b528dfe3a7c43762c7c4",
+          "command_sha256": "c7774bed6ad6e3dc64cc3ef05f57ecf04b96bb3e26483d309932b78f43d51700"
+        },
+        {
+          "n": 74,
+          "kind": "run",
+          "requested": "2026-12-30T05:09:32.145+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "d297316cefe40fe034fa187f773932fe9abd9a0e7781f42f691909a9b03330ae"
+        },
+        {
+          "n": 75,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:33.923+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "c589210a4b0a474c95a0c069dac66bbc0db651e545b89d08298a75a4cab3cbb8",
+          "path": "views/beg3.jpg"
+        },
+        {
+          "n": 76,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:34.393+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "d46a51c2499ec3f70363574685dce8a53c516a76f7772abc4507039009fdd488",
+          "path": "views/end3.jpg"
+        },
+        {
+          "n": 77,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:44.015+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8f50faf451cfe76778d6cf62495e08ed45880d29046fcf9a60c257a3756c9a73",
+          "path": "views/trans30.jpg"
+        },
+        {
+          "n": 78,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:44.717+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0bede8e7bec4faf49e27bf2f24ed558882f569d8ce18157f117f31c85a35ba00",
+          "path": "views/trans31.jpg"
+        },
+        {
+          "n": 79,
+          "kind": "run",
+          "requested": "2026-12-30T05:10:00.478+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "876d98141814c38ec2fccffe2f64348090241f48fc9508643540725e3a5a4e0f"
+        },
+        {
+          "n": 80,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:01.480+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "821e6b3ca79d2b5a6dff16a6870ef7fb2da97f4a0d07f9727a34eb49b9321217",
+          "path": "views/exit3m.jpg"
+        },
+        {
+          "n": 81,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:02.160+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "37e9732e2cd1f569787ba73f8b63e548e3223e97d11b60b4e35a55e8e3357244",
+          "path": "views/exit3w.jpg"
+        },
+        {
+          "n": 82,
+          "kind": "run",
+          "requested": "2026-12-30T05:10:24.268+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "4bc0bb39a9e530aa6a925297c2dee3ea19d003748cb6b2d91b68d7031549894c"
+        },
+        {
+          "n": 83,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:25.764+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "77eb699f40945c618f65dc06fa48c6d3fc75a847f6425b71d48b382e66b24ae1",
+          "path": "views/tr3b.jpg"
+        },
+        {
+          "n": 84,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:35.785+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "4748e69e0908e9c322174323b2311e691ada26dc04a94720666655ec9d980f98",
+          "path": "views/tr1mid.jpg"
+        },
+        {
+          "n": 85,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:36.366+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "393ac5d531fe3e4cd936e51f90d9c84f6c4b6db06ea411d97464b4e185fb0cfe",
+          "path": "views/tr2mid.jpg"
+        },
+        {
+          "n": 86,
+          "kind": "run",
+          "requested": "2026-12-30T05:10:48.510+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "1a705b7c0b97ae4779c04c681e9d2ce801dc7167cbef2466166a754b52562880"
+        },
+        {
+          "n": 87,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:49.509+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8b6d55a21a6e6aade48dd0d6f684d95ac17e67938c7fd80858c276f3064df02c",
+          "path": "views/thirdM1.jpg"
+        },
+        {
+          "n": 88,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:50.132+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "624c3f932f41d509e9befeb8915309e5770c4ae217e8a9ef5704efbd3f500292",
+          "path": "views/thirdM2.jpg"
+        },
+        {
+          "n": 89,
+          "kind": "run",
+          "requested": "2026-12-30T05:11:04.407+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "89e2bdd30775cda4f4c4f85aba812c06cdca105c6ec36cb12879e6ec7e20063f"
+        },
+        {
+          "n": 90,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:04.958+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "f20b709106ab16ee0e8734c2ce8e4a6180191be05fa42341feb6588c7b12fdff",
+          "path": "views/trouble2.jpg"
+        },
+        {
+          "n": 91,
+          "kind": "run",
+          "requested": "2026-12-30T05:11:25.777+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "c71c00a25e415c9faa38c5be2c7dbba5628e0d743ce7746dc4959e0616e5e971"
+        },
+        {
+          "n": 92,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:26.441+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "9eca2165016696242fde5cdd1236f53c2f1641182b155cec48fd54534eb73c2a",
+          "path": "views/raw2_423.jpg"
+        },
+        {
+          "n": 93,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:26.680+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "1035b51041659392f3318c0e650247669fae736235bcee0203e0fd5115c10fda",
+          "path": "views/raw2_428.jpg"
+        },
+        {
+          "n": 94,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:26.923+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "bf6749c42eff7073b26e0e8ccfb9b3502ab2de42f7e68bc890f2f6fad8ed265f",
+          "path": "views/raw2_432.jpg"
+        },
+        {
+          "n": 95,
+          "kind": "run",
+          "requested": "2026-12-30T05:11:54.428+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "79c80afc1ab09bca3fe19ff307210cf35a0d92e3781e0d6ef9c4c984eb78e705",
+          "command_sha256": "2f3393b1a9f91535961eb29e3d661be081173738a9ec69d7eb9841f0156b418f"
+        },
+        {
+          "n": 96,
+          "kind": "run",
+          "requested": "2026-12-30T05:12:08.610+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "097d0c375700b03e20c69fd1ec63e82485093c36964d885df92903029cd4cd2e",
+          "command_sha256": "81cec77a809fc15bba564c782db6d9c14974bfb60150abbaa49bb8f8747d47d7"
+        },
+        {
+          "n": 97,
+          "kind": "run",
+          "requested": "2026-12-30T05:12:36.420+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "ac2ff5aa472ccfda79ca746d83cef400d5ee4d83470c6b34b8f54552f9767386"
+        },
+        {
+          "n": 98,
+          "kind": "show",
+          "requested": "2026-12-30T05:12:37.502+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "87319f6474e45650b8dc2fdda184518e851cf7e08161f415786473ffba683cba",
+          "path": "views/compare.jpg"
+        },
+        {
+          "n": 99,
+          "kind": "run",
+          "requested": "2026-12-30T05:12:59.370+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "becf0f0f8680fbf4a32e65c6a02be7899ff052cea630ab53675b9c73e3de345e"
+        },
+        {
+          "n": 100,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:01.276+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8dd4847eb09665219af75632ae1132faf2c1c5600bcf5932b2866e4041f0b9e0",
+          "path": "views/tr4b.jpg"
+        },
+        {
+          "n": 101,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:11.474+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "2f600b8997e6de6c207ee56ae8a7a61f72a0fd45f07ef537ada689f6fdc848ec",
+          "path": "views/tr4a.jpg"
+        },
+        {
+          "n": 102,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:12.223+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "4949d0e674aac1ddca48dba7b1e9afcf9ae2fcca962618ce2f238f96ad226307",
+          "path": "views/tr4a2.jpg"
+        },
+        {
+          "n": 103,
+          "kind": "run",
+          "requested": "2026-12-30T05:13:40.851+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "79fb9c6a0be6901fd6deb4d83537e2b7f8520f65b3fedb626f85e85049ee3938"
+        },
+        {
+          "n": 104,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:42.050+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "3befa8e6d2520e99880e7884c5c65d19d967bbdfc3391cab500c946ce30b1e26",
+          "path": "views/cross4.jpg"
+        },
+        {
+          "n": 105,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:42.853+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "2b73406f1cddc7aa0f7693e033edadd8eb09758f50404f870fd88d773d7735f7",
+          "path": "views/cross4b.jpg"
+        },
+        {
+          "n": 106,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:06.228+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "1b7a81543538c217a5d29c91461eed44ce433110577f25672178e4f06f735c8e",
+          "path": "views/w2b0.jpg"
+        },
+        {
+          "n": 107,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:06.903+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e535e4589bf6f7b8fb6dd9e3b2ab791bd29fc1c71da5c27aaf25cb7cc627727d",
+          "path": "views/w2b1.jpg"
+        },
+        {
+          "n": 108,
+          "kind": "run",
+          "requested": "2026-12-30T05:14:55.427+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "0e9cedf53b73c388bdb181628f1ccaf4a0bf3d6d1e68b6bc4636e4c7090b6a2c"
+        },
+        {
+          "n": 109,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:56.560+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "3377df0d6e4966e7fd66d7d121c94651a5afb931ee3f791e5b7e1a8e55d2b210",
+          "path": "views/extra1.jpg"
+        },
+        {
+          "n": 110,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:57.296+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "92b3eb5a0883ddd401e791364e60c449848dacafa17993c1ea4f5e2cd372e513",
+          "path": "views/extra2.jpg"
+        },
+        {
+          "n": 111,
+          "kind": "run",
+          "requested": "2026-12-30T05:15:09.667+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "275a522505ecd615105376f53ca4f578ad22f847928d6f43ea115600e57da4fc"
+        },
+        {
+          "n": 112,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:10.501+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "ed4d1f707ad4e1887bb86d192aa7eb9a72d210cc22065caa90af6cf08d8285e1",
+          "path": "views/m2d.jpg"
+        },
+        {
+          "n": 113,
+          "kind": "run",
+          "requested": "2026-12-30T05:15:47.603+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "f595218d42f95d266d673b5b7a015b42b3bc83a49b140c2ba1e217d4ef5d3433"
+        },
+        {
+          "n": 114,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:51.363+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "2f1ef78b59a42d4419f90808ac2a69169572b66b7ebfb6f9de03e47e61be9685",
+          "path": "views/passes1.jpg"
+        },
+        {
+          "n": 115,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:51.784+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "9e50d8423137cfdad878053a7528125d951a2fcaa57edc0c1d8f70b33a0650ce",
+          "path": "views/passes2.jpg"
+        },
+        {
+          "n": 116,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:00.344+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "34a945beb0cf6e5baa98d839820df28ce8ab92dfef9730809367550f9206be28",
+          "path": "views/passes3.jpg"
+        },
+        {
+          "n": 117,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:00.794+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "3c32f318222fee8f5c9c63c5f2cbb95fc43887193da32018a14a446b8c53fce3",
+          "path": "views/passes4.jpg"
+        },
+        {
+          "n": 118,
+          "kind": "run",
+          "requested": "2026-12-30T05:16:25.136+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "922ea44979168c805327863f6f93bda77b933b37c04d44e7257ae7295635a123",
+          "command_sha256": "5a6a0ff61e44511f42aa61b6a9593920e68c574d722f2b04db84cf13cb03e16d"
+        },
+        {
+          "n": 119,
+          "kind": "run",
+          "requested": "2026-12-30T05:16:55.008+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "c1445e6a43d1dcc72b1efda12036a595964ef14e21e38f9fab685fc0884c90ca",
+          "command_sha256": "8ee7a94f47b4cd4cf31078875fee793e41f8cafe261ae9c76994057b564c4e96"
+        },
+        {
+          "n": 120,
+          "kind": "run",
+          "requested": "2026-12-30T05:17:11.562+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "cd9287e6f98a283e3aa4f08eafdb4b6c4109eb75fe9088ef011f162f57300eb7",
+          "command_sha256": "e332790a45ab06b54b8cfd53ecee9b94f4edac771fa68c172e270d3823605bd2"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "context": "fresh",
+      "instruction_only": false,
+      "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+      "wrapper_prompt_sha256": "6c5603cddc1f3790055867059a3bd4c42c25e4c10c488d9f938774b4946311bf",
+      "initial_files": [
+        "V1.mp4",
+        "V2.mp4",
+        "V3.mp4",
+        "V4.mp4",
+        "instruction.md"
+      ],
+      "inputs_unchanged": true,
+      "started_utc": "2026-12-30T05:01:48+00:00",
+      "seconds_from_first_call": 1200.8,
+      "run_calls": 26,
+      "show_calls": 97,
+      "images_delivered": 94,
+      "nonzero_exit_calls": [
+        2
+      ],
+      "image_sha256_sequence_digest": "06c355a752aa2e657d9cc0b44caa8d87397a812c4d6d1e8501ea2321121e09d7",
+      "submission_sha256": "9f0655904579297eb764990692f47d2ce9e0f3caea7d52d57d94a45a883f1af9",
+      "answer": {
+        "V1": "SyTwW+SyTwM4",
+        "V2": "SyTwW4+SyTwM1",
+        "V3": "SyTwW4+SyTwM4",
+        "V4": "SyTwW1+SyTwM4"
+      },
+      "missed": [],
+      "reward": 1,
+      "valid_format": true,
+      "correct": 4,
+      "total": 4,
+      "finished_utc": "2026-12-30T05:21:49.677+00:00",
+      "closed_utc": "2026-12-30T05:22:00.434802+00:00",
+      "author_of_method": "solver",
+      "method": "# Twizzle measurements\n\nEach supplied clip has 550 frames at 25 fps. Frame numbers start at zero. I compared repeated blade orientations and body facings, then checked intervening frames for weight transfers. Five successive appearances of the same orientation span four revolutions. I excluded airborne entry motion and examined the optional extra twizzle separately. Ranges and counts are approximate.\n\n## V1 — SyTwW+SyTwM4\n\nBoth completed at least four turns in frames 47–117. In the second twizzle (304–361), the man faced forward near 312, 324, 335, 347 and 360. The woman tipped at 324–333 after about two turns. Her free toe came close to the ice at 325–327. The clearer evidence was her change from right support to left by 340 and back to right at 345–347 while the man kept turning. I counted those corrections as an interruption. Both made about four turns at 398–446.\n\n## V2 — SyTwW4+SyTwM1\n\nBoth made at least four turns at 50–119 and 310–362. In the third, the woman's blade pointed left near 400, 412, 424, 435 and 446. The man bent deeply at 422–426 and tilted at 427–431, about two cycles in. He kept turning until roughly 459, about 10 frames (0.4 s) past her exit. He began the extra twizzle around 470 versus her 461 and swung his leg out at 489–493. The comparison with V1 shows the timing difference clearly. I could not confirm a touchdown or the precise reason for his lower level.\n\n## V3 — SyTwW4+SyTwM4\n\nBoth showed at least four cycles in each of 62–120, 240–294 and 305–358. The woman's repeated blade directions occurred near 65/78/90/102/116, 240/253/264/276/288 and 309/320/330/341/352. Both used left, right, then left support. Her low toe at 241–245 showed no clear weight transfer. The change at 294–301 came after the completed cycles.\n\n## V4 — SyTwW1+SyTwM4\n\nAfter landing near 143, the woman's blade pointed right at about 146, 158, 169 and 180. She checked the rotation at 186 and extended her free leg at 188–190 as the man continued to about 198. I estimated 3½–3¾ turns before her check versus at least four for him. Overlap at 165–175 limits precision. I saw no series of recovery steps. Both made about five turns at 296–351 and four at 384–426.\n\n## Images and checks\n\nI inspected ov1.jpg through ov4.jpg, the every-third-frame sheets for all clips, and numbered body and skate crops. I rechecked land1.png through land4.png for repeated positions, man.jpg for the V1/V2 comparison and first4.jpg for the V4 entry and exit. The Python scripts are retained alongside the images. The level assignments use the supplied alternatives. The excerpts alone do not specify every feature decision.",
+      "events": [
+        {
+          "n": 1,
+          "kind": "run",
+          "requested": "2026-12-30T05:01:48.879+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "d24d1137794d8e842ce5ecd80d90095203fae342911d649136f4eb92641e835c",
+          "command_sha256": "2ee706df0e9ba1d1fb3196dba081b7d25705dcd237968e27b525baf297e3a060"
+        },
+        {
+          "n": 2,
+          "kind": "run",
+          "requested": "2026-12-30T05:01:52.093+00:00",
+          "exit_code": 127,
+          "response": "text",
+          "sha256": "53e5c884bce127525065388d516f0aa8b495a2fe55049e7e2dae958fef09f6da",
+          "command_sha256": "940fdd807ccf52ec3079978ec4a668ca65a3d13700fa0d4d6ccdd13db5fb1ccd"
+        },
+        {
+          "n": 3,
+          "kind": "run",
+          "requested": "2026-12-30T05:01:58.906+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "2304e366244bfcd17def86a84c6c50cc2827e1291f2ecf0fa27f61cb59ac1565",
+          "command_sha256": "20cef0a7f5c2869c6a5565f6d30965c1a1e52ece55511f84ac26a9014021043b"
+        },
+        {
+          "n": 4,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:09.698+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "019dd299bdaa3177d2c9c54ee0990f198dbfd3298df71075e44b87e4a7b04ddd",
+          "path": "ov1.jpg"
+        },
+        {
+          "n": 5,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:10.376+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "a70a2e55582baefd94dccfbf45f400d6eca1fa1d99659e803339d7031992b34d",
+          "path": "ov2.jpg"
+        },
+        {
+          "n": 6,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:11.088+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "16cae8bd2b3a6f6c505ed3e64be8a3bebb1f4f49e0e8c3ce81846dfb86492ab3",
+          "path": "ov3.jpg"
+        },
+        {
+          "n": 7,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:11.805+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "309373252a1106702734190398a96f9e2fc48dd45eee8b075fe155f66ef85a15",
+          "path": "ov4.jpg"
+        },
+        {
+          "n": 8,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:18.112+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "309373252a1106702734190398a96f9e2fc48dd45eee8b075fe155f66ef85a15",
+          "path": "ov4.jpg"
+        },
+        {
+          "n": 9,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:27.449+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "019dd299bdaa3177d2c9c54ee0990f198dbfd3298df71075e44b87e4a7b04ddd",
+          "path": "ov1.jpg"
+        },
+        {
+          "n": 10,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:28.148+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "a70a2e55582baefd94dccfbf45f400d6eca1fa1d99659e803339d7031992b34d",
+          "path": "ov2.jpg"
+        },
+        {
+          "n": 11,
+          "kind": "run",
+          "requested": "2026-12-30T05:02:47.981+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "7a4afcdb5b1dc91a27c037c957dce18266d71e9c36181c5cf1bd165259a600c4"
+        },
+        {
+          "n": 12,
+          "kind": "show",
+          "requested": "2026-12-30T05:02:59.641+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "706bcf6c034fe7e142678f8011b145fca9cc285db29242df29582cb7ec077fe1",
+          "path": "v1_040.jpg"
+        },
+        {
+          "n": 13,
+          "kind": "run",
+          "requested": "2026-12-30T05:03:04.752+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "51132e85b2dc52f65f433c2e00e039bd531ea3689e1ed4f062b26ed271eadc3e",
+          "command_sha256": "6e0cc87db3e27dadac7e18936ea6163e9e628095291245b07c3f61365a7ce788"
+        },
+        {
+          "n": 14,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:08.056+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0c82acd0c085f4fc80829ce90206bad509ebb4f5af850cb9ac4c5cf6274a9498",
+          "path": "v1_040.jpg"
+        },
+        {
+          "n": 15,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:14.284+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e018cebb2e5233f5d81fbdea613db193203ef5e22fbd3873448d68908d1fde15",
+          "path": "v1_160.jpg"
+        },
+        {
+          "n": 16,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:19.217+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8725ea759d83ff3d4723e94a91e5f81f685d4dcc12873d5248772ddb7e38ad06",
+          "path": "v1_280.jpg"
+        },
+        {
+          "n": 17,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:24.690+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "ba241194b5f412cbcb2bad932a8a2182061877b3378c7ab79b57df8ddbd441ea",
+          "path": "v1_400.jpg"
+        },
+        {
+          "n": 18,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:31.344+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "78a4848a19fa849a443480d10336d1cfb86ab79d36f9fb034b1fa2e2ee8139a3",
+          "path": "v2_040.jpg"
+        },
+        {
+          "n": 19,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:35.842+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "595e0298e855a17926dc65505f4f66947013125e85c05c94cc6e82c960c81ba2",
+          "path": "v2_160.jpg"
+        },
+        {
+          "n": 20,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:41.141+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "02a90e8db787f92d978e51cf1a01eec5cc9530b117fb964d3e4d43549ebadec2",
+          "path": "v2_280.jpg"
+        },
+        {
+          "n": 21,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:46.049+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "09bd4ea07ad4b3d362c566f62fe0b4a2f30226f6970a308950a4222f76ac5b58",
+          "path": "v2_400.jpg"
+        },
+        {
+          "n": 22,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:52.755+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "1f23a6b44b82591cfa6ad4b79bd8ffdd540ace81f92f5a393c37c21535b0f3f2",
+          "path": "v3_048.jpg"
+        },
+        {
+          "n": 23,
+          "kind": "show",
+          "requested": "2026-12-30T05:03:59.412+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8f99ad1eaff61285f69abd52ef254bb8eafdd56dfe79aadc023e1132922bb9e8",
+          "path": "v3_168.jpg"
+        },
+        {
+          "n": 24,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:05.197+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "4c0fe900ce7b79d2141f9cb2cdcda287ed3471f7583a290e07d30d9cb38486b0",
+          "path": "v3_288.jpg"
+        },
+        {
+          "n": 25,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:12.559+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "a72fd6973a2b7af439e36649e3ab80b99af847089d13f2892878d951bb7e6f0c",
+          "path": "v4_084.jpg"
+        },
+        {
+          "n": 26,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:18.948+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "00197b2edacef1d49b1859dd04bf70f5636bb216054fc9edccf7be51a53bd204",
+          "path": "v4_204.jpg"
+        },
+        {
+          "n": 27,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:24.465+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "706bcf6c034fe7e142678f8011b145fca9cc285db29242df29582cb7ec077fe1",
+          "path": "v4_324.jpg"
+        },
+        {
+          "n": 28,
+          "kind": "run",
+          "requested": "2026-12-30T05:04:29.909+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "a91de93fcd37be1e66db991d71b2ace19ffeafa601ce04cc0bb67335f87bcee6"
+        },
+        {
+          "n": 29,
+          "kind": "show",
+          "requested": "2026-12-30T05:04:30.199+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "23ace2a87eefadf5c4c13722a17e51c7a85dd4611f0f6020cd732761930fc548",
+          "path": "v4_324s.jpg"
+        },
+        {
+          "n": 30,
+          "kind": "run",
+          "requested": "2026-12-30T05:04:38.027+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "25affbfc5b6d7edfc7032c2a8a5ea8f924b5ef3c3da4b528dfe3a7c43762c7c4",
+          "command_sha256": "c7774bed6ad6e3dc64cc3ef05f57ecf04b96bb3e26483d309932b78f43d51700"
+        },
+        {
+          "n": 31,
+          "kind": "run",
+          "requested": "2026-12-30T05:04:58.281+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "7cf9f22efe8a123fdccda6e57a0a3d76c6d2a072bb4b61a1edbaf3cff82928c1"
+        },
+        {
+          "n": 32,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:07.090+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "bee5c1e87d7ff92b09e6fbe25105d99a1cc516fc50c71104595d3d173fb3ccf5",
+          "path": "a.jpg"
+        },
+        {
+          "n": 33,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:13.856+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "5b4380cabf2a07b50115bff27132701a49281e1f8444c9a2045b8d88c86e52f7",
+          "path": "b.jpg"
+        },
+        {
+          "n": 34,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:20.575+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "ff341f7597605ef3d650955a7d63cbda5135070ad9afdf67dbcc09f59be778ff",
+          "path": "c.jpg"
+        },
+        {
+          "n": 35,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:26.380+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e5d743dc4ec5f7b93b66e527dbe6e387ff5f13ef9ee4e8342044a35bed2536bd",
+          "path": "d.jpg"
+        },
+        {
+          "n": 36,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:34.037+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "3b068e9e4f7db3d32268e74f27864b3205089874d0eeedf038133c5d741a7c3b",
+          "path": "e.jpg"
+        },
+        {
+          "n": 37,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:39.729+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "ee0726bf5d604e89215261bdbe58c891b16be7185af4ef12cc8a55af5e6a98ad",
+          "path": "f.jpg"
+        },
+        {
+          "n": 38,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:46.916+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0cdfa75984364d6e303c318c39f7fead493fc84ac4608be179c31af00104c31d",
+          "path": "g.jpg"
+        },
+        {
+          "n": 39,
+          "kind": "show",
+          "requested": "2026-12-30T05:05:52.845+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "d12e0bbafc9287a95bc3f165e7293a3c4392d7d26101a3d7688f98f5c9a519fc",
+          "path": "h.jpg"
+        },
+        {
+          "n": 40,
+          "kind": "run",
+          "requested": "2026-12-30T05:06:08.657+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "3b8bf3ae4f7567408b5ba43c406d4a33f36ae2cab0823794d6c6b3ba92804767"
+        },
+        {
+          "n": 41,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:17.616+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "386dfe28862e7be7f43ba0643c164049f214184dcb02b48a54dc00dc2c936ab9",
+          "path": "i.jpg"
+        },
+        {
+          "n": 42,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:26.900+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "be5b3d34b9ad281ed1cb816a92eafa41ee51c1572e742a89a801a9986062d4d2",
+          "path": "j.jpg"
+        },
+        {
+          "n": 43,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:33.446+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "db33db7435e78544ac6a28c403ca038b658d01b1da559f3e0d85149dcaf50a37",
+          "path": "k.jpg"
+        },
+        {
+          "n": 44,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:41.448+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "08e40fcc8164b9384c9894193a35cb620440cd8791eda2a9f9ea84a5acfa6ccd",
+          "path": "l.jpg"
+        },
+        {
+          "n": 45,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:50.281+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "912c03e0d695673f11359747a70209be6949f6e423e9f9cff7442884e5ce2aab",
+          "path": "m.jpg"
+        },
+        {
+          "n": 46,
+          "kind": "show",
+          "requested": "2026-12-30T05:06:59.526+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b33ff39bc828e01599910d65bdcc2b9cf0fee5bca61f79ca0afb24a6d197be45",
+          "path": "n.jpg"
+        },
+        {
+          "n": 47,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:07.535+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "706bcf6c034fe7e142678f8011b145fca9cc285db29242df29582cb7ec077fe1",
+          "path": "o.jpg"
+        },
+        {
+          "n": 48,
+          "kind": "run",
+          "requested": "2026-12-30T05:07:20.937+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "b5375e0bfc36dfd22af29926bdb80dd8887dff2713c76f867e5345b53205a56a"
+        },
+        {
+          "n": 49,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:30.104+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "3564b2ca89ab7c3651dd21ccbc81665be02fb0a281bd1531cb9db22f377ccba8",
+          "path": "o2.jpg"
+        },
+        {
+          "n": 50,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:39.223+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "987081fb06dc1ecbf6cb47332a45f845c3c0d37ecea74b721c2630b2c48b00a4",
+          "path": "p.jpg"
+        },
+        {
+          "n": 51,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:52.100+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "feee440146e815823d9ce5f7e57b41d1b02a1433f3b7702fec416336d4612030",
+          "path": "q.jpg"
+        },
+        {
+          "n": 52,
+          "kind": "show",
+          "requested": "2026-12-30T05:07:58.883+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "9185c1c2ceda8848a6a73e5ac66ca224416d9519782361959ed3c847af2abbac",
+          "path": "r.jpg"
+        },
+        {
+          "n": 53,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:05.961+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "83499510d4b7c69d1ae544841a759ea9d8b66e53e82624365967167556a774d2",
+          "path": "s.jpg"
+        },
+        {
+          "n": 54,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:13.465+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "f00594536b6351f43a9c7f86b2de9f982abcbee725b0304da227d8113bd4bdd6",
+          "path": "t.jpg"
+        },
+        {
+          "n": 55,
+          "kind": "show",
+          "requested": "2026-12-30T05:08:24.628+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b0e28aa4ae400d76aa841c6b1a2409d833b3674d1df3014988f601b115cfbb87",
+          "path": "u.jpg"
+        },
+        {
+          "n": 56,
+          "kind": "run",
+          "requested": "2026-12-30T05:08:36.958+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "ccb86be28edfe882b8bffc7a61b7b4f9d4b000ec06c773ba17eb7c27a5469748",
+          "command_sha256": "804c3703f05176db49e66f1289234cc988bed688a534f73723a8858c2b0648a1"
+        },
+        {
+          "n": 57,
+          "kind": "run",
+          "requested": "2026-12-30T05:09:02.850+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "7e2f9c9315008130919424db929c2c6e2afba5f7df98ebf0c223d994e1ec96ba"
+        },
+        {
+          "n": 58,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:18.795+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "87d42bcca94c1344e375b6421744cfb4ee72d367e35243662abe1fa292459c22",
+          "path": "z1.jpg"
+        },
+        {
+          "n": 59,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:29.750+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "5efd1f1b0990b1bb6f980684cc4da972ac22bb0d29d357c534cafa689f0e5fa5",
+          "path": "z2.jpg"
+        },
+        {
+          "n": 60,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:39.915+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "d13ed37ef0421252983966df5dce0cebad83e2dbb99a4cde103ebbc3aa2aadd2",
+          "path": "z3.jpg"
+        },
+        {
+          "n": 61,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:50.669+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e9b83ccd628b9dca8deb0a78f459096533e5316da835575259830b1ec551e7c9",
+          "path": "y1.jpg"
+        },
+        {
+          "n": 62,
+          "kind": "show",
+          "requested": "2026-12-30T05:09:59.793+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "afa4b492f40fd30800b3c945bf718557bca6e789d7e1d632adbc8a4a25fa56ee",
+          "path": "y2.jpg"
+        },
+        {
+          "n": 63,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:10.138+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "8620805e5edc8648dfcb06f57d69d2c3114825713bd73ec26e7cdde91cef5648",
+          "path": "y3.jpg"
+        },
+        {
+          "n": 64,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:25.987+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "5382cb8fc21d568133f938c2a2658c2c67fd648e5a40474f5c5842b2a07a548b",
+          "path": "x1.jpg"
+        },
+        {
+          "n": 65,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:36.507+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "180db02717c4cd7a76cd844f00baf8d402b3c6851c6c4019e81b6700157fa760",
+          "path": "x2.jpg"
+        },
+        {
+          "n": 66,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:37.262+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "bef2f08ab5e4275acc3ff657663e0d970f61be8efe1b57b969b8f7c8d43d42b9",
+          "path": "x3.jpg"
+        },
+        {
+          "n": 67,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:46.288+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "0877c1781078919189289937ce747e195a16b2b876a8e9e1f315f9a6407d8960",
+          "path": "w2.jpg"
+        },
+        {
+          "n": 68,
+          "kind": "show",
+          "requested": "2026-12-30T05:10:47.139+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e0a47072150896949163d96df44072b359cbeb541a1405b8059d3c1c03c96490",
+          "path": "w3.jpg"
+        },
+        {
+          "n": 69,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:03.595+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "984112206d357b0661964f12c8eff03408ea6fcc502e22f1c82e557832cf6e4c",
+          "path": "w1.jpg"
+        },
+        {
+          "n": 70,
+          "kind": "run",
+          "requested": "2026-12-30T05:11:33.677+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "bf0bc185f85b1f4a12f324adc8be9208d6a12bf4c6c5adba7a7f01ebd254b800"
+        },
+        {
+          "n": 71,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:44.581+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "073e59b1ada5e4b0e8f5e1936f9f7331f511e4e36e3d96baebb5e2f6c4ac7ef3",
+          "path": "zt.jpg"
+        },
+        {
+          "n": 72,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:45.230+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "4519ee4e700ecff40e1c6d2da9e5a90b6b8a990f498b4d7393d1f0248a55da15",
+          "path": "ze.jpg"
+        },
+        {
+          "n": 73,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:53.727+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "fbff4fa5457bedfda3aaef852e260eedef9dd0f22fa4bcc6c9c2086bfaeca668",
+          "path": "zu.jpg"
+        },
+        {
+          "n": 74,
+          "kind": "show",
+          "requested": "2026-12-30T05:11:54.609+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "739b80c8a2af206000a90b51cd8f3169e02a3da3bed94afb3a711ef98576960c",
+          "path": "yt.jpg"
+        },
+        {
+          "n": 75,
+          "kind": "show",
+          "requested": "2026-12-30T05:12:02.695+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "d6579485271d83b2ba42810c49ed00e823dbaf60698a542142c1a28ae106e309",
+          "path": "ye.jpg"
+        },
+        {
+          "n": 76,
+          "kind": "show",
+          "requested": "2026-12-30T05:12:03.177+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "1dc590f672b4bb25fed7b59a2db15393c75751375754b9baec7ded113d1effef",
+          "path": "yu.jpg"
+        },
+        {
+          "n": 77,
+          "kind": "show",
+          "requested": "2026-12-30T05:12:14.847+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "686835ca3720bd78b14ffc66cb9400e44586a240da6a9f4b58cac06e6d8b5828",
+          "path": "xt.jpg"
+        },
+        {
+          "n": 78,
+          "kind": "show",
+          "requested": "2026-12-30T05:12:15.796+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "737e71dac034f61d7dc508a93ab116ec7d723a8b7cfadfb3a32745e85dc3356a",
+          "path": "xe.jpg"
+        },
+        {
+          "n": 79,
+          "kind": "run",
+          "requested": "2026-12-30T05:12:55.557+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "6f8e9be045898c538c97aec14abda03c3fe058f5527922ac7e40a9e0bac51baf"
+        },
+        {
+          "n": 80,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:04.080+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "84eb2430008205acca7009ba6920ffcea15bddb8fb02b2f1592679d2d8dfde9a",
+          "path": "wa.jpg"
+        },
+        {
+          "n": 81,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:04.702+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "41708146580016903ff15964d7d6a9fc94109a54f455fa9e1beee74460161908",
+          "path": "wb.jpg"
+        },
+        {
+          "n": 82,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:14.296+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "6e2ba28aaeb2aca5c741656bce1cb950f2c10eec43af94a9018eae66fc499499",
+          "path": "zc.jpg"
+        },
+        {
+          "n": 83,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:15.124+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "42024a760e7de8051987d4dcfd311a04c4c05b30fae94409dceede1d9c61d380",
+          "path": "zd.jpg"
+        },
+        {
+          "n": 84,
+          "kind": "show",
+          "requested": "2026-12-30T05:13:23.393+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "34b18756ae6f442a2ded3792d871363f280eb325693ae47ee44c61532b8444f8",
+          "path": "yd.jpg"
+        },
+        {
+          "n": 85,
+          "kind": "run",
+          "requested": "2026-12-30T05:13:45.215+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "51223bdebc1f72e3a3299f194a09516f31148e1195349de00fa6f0c1d07f66e7",
+          "command_sha256": "afc67a4d326dc3b9b82c938aa3ce3a63dda28281c79d0229a7c4a9c6b5082e5c"
+        },
+        {
+          "n": 86,
+          "kind": "run",
+          "requested": "2026-12-30T05:14:14.669+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "e4e9413f3d58b5b20f9be36e535798afa796acecb0a391c6f974835cd45a21fe"
+        },
+        {
+          "n": 87,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:24.733+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "afd5110afb9fcf45b19ddaae02c177f6791d058596b69472d945135ef3f90c0b",
+          "path": "exit4.jpg"
+        },
+        {
+          "n": 88,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:35.670+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "11bda105192ff948438c5d2b80c0c973056413e9460332335c61180d411dcc91",
+          "path": "exit2.jpg"
+        },
+        {
+          "n": 89,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:36.464+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "21088598a55804a8aa6fd2a5c9c66318659f69a4f7e301b2e8e1c91f6239355b",
+          "path": "exit3.jpg"
+        },
+        {
+          "n": 90,
+          "kind": "show",
+          "requested": "2026-12-30T05:14:47.351+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "e75189f40cf0f3ca99b72b8ead4a74ab084141a96f4eae7e41f19444df87abd4",
+          "path": "foot3.jpg"
+        },
+        {
+          "n": 91,
+          "kind": "run",
+          "requested": "2026-12-30T05:15:01.078+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "2ce67e3da753387bafb0ff2e3fdbd126dd3dea80bf9406269e55798efb191475"
+        },
+        {
+          "n": 92,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:10.175+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "bc68e60d6b1693a610f3c5ec93c75ac49dffa42a3892a7e541f6a54dfbddbe50",
+          "path": "f4a.jpg"
+        },
+        {
+          "n": 93,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:11.022+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "f59387162c2c141e7bd5622576b5bf1d94320f05a7fdfe7f94551f1eaba7f229",
+          "path": "f4b.jpg"
+        },
+        {
+          "n": 94,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:23.384+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "eca8fb6edf0db670e4c97aaca0857df9628915d02a518d01d8352a90e30685a9",
+          "path": "f3a.jpg"
+        },
+        {
+          "n": 95,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:24.180+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7bcba36a72ab98e5d367e9fba01eeda2b5646f540698fbf8060190c936fb63ca",
+          "path": "f3b.jpg"
+        },
+        {
+          "n": 96,
+          "kind": "run",
+          "requested": "2026-12-30T05:15:42.029+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "fe321f4e2e785679f236dac0f3b79b633831e297d302120465d1a73ad0f0c75d"
+        },
+        {
+          "n": 97,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:52.287+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "481382d7985ea453f78546bd76a68fa79e6ad486966664678111055be8f2696f",
+          "path": "gap4.jpg"
+        },
+        {
+          "n": 98,
+          "kind": "show",
+          "requested": "2026-12-30T05:15:52.982+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "84b5c1eb7ab60caaa7791b763be2c869273fff043367bd5f3ee0dc238719ce3f",
+          "path": "gap4b.jpg"
+        },
+        {
+          "n": 99,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:03.492+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "9fa5953bd47f61bb6435a433455da55046bd39c8663d13762051a10eea0d3f58",
+          "path": "gap2.jpg"
+        },
+        {
+          "n": 100,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:04.136+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "d6c84ba12c8e945bad45d56271b2cd06ef4e4ac2f27e45dea4d536afafcb7795",
+          "path": "gap2b.jpg"
+        },
+        {
+          "n": 101,
+          "kind": "run",
+          "requested": "2026-12-30T05:16:22.684+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "c296b9d340bbe21daa6acce8d30439da7f81767edb6c8c7110fa14b99e2c4153"
+        },
+        {
+          "n": 102,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:32.037+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b08c650df507dcfdacb916f2dbdbe71e6badd7f95c1305b3a3c0e0eb1330f9c7",
+          "path": "g4m.jpg"
+        },
+        {
+          "n": 103,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:32.676+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "aff2e798d45742f1547f47b7b55ca76077d1751c2bdeb8b0bfe8bce74bcce831",
+          "path": "g4w.jpg"
+        },
+        {
+          "n": 104,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:44.853+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "dfe3dcb1a50a2f0b7f04bcbbe99f321ee8623a11263c4eb4a08e1b087d41be0d",
+          "path": "g2m.jpg"
+        },
+        {
+          "n": 105,
+          "kind": "show",
+          "requested": "2026-12-30T05:16:45.425+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "f444e83807093e968266cb0a9b4384b30ae0e2baa56218f9b1c72132a98caf79",
+          "path": "g3w.jpg"
+        },
+        {
+          "n": 106,
+          "kind": "run",
+          "requested": "2026-12-30T05:17:10.034+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "f408a445a350d19aaaa6536dec3ae21ed5eac806d9f26b02ba160eee8027bcec",
+          "command_sha256": "afc67a4d326dc3b9b82c938aa3ce3a63dda28281c79d0229a7c4a9c6b5082e5c"
+        },
+        {
+          "n": 107,
+          "kind": "run",
+          "requested": "2026-12-30T05:17:35.467+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "bb50ddcff6fdc49e3bcfbe3cef8adda30f00175bf1780cbecb0b5c97e291ea94",
+          "command_sha256": "3ac477c08f881d4b5175eb21842a24ba3f3bba4ccccfde319b86b84263de2627"
+        },
+        {
+          "n": 108,
+          "kind": "run",
+          "requested": "2026-12-30T05:18:05.914+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "28d3b9e880a77975493dc7e359144c0295a4f694cfe0af4f928c22307bc5c320",
+          "command_sha256": "7ed4055cc4d30626f30621c6584ca10c1e39936e5f495a0a497fa163f6ddc16d"
+        },
+        {
+          "n": 109,
+          "kind": "show",
+          "requested": "2026-12-30T05:18:18.479+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b9e21f2a79e821acd878606294eb9a4c3089b4c44c9cd70877177f77ed56b0bc",
+          "path": "land1.png"
+        },
+        {
+          "n": 110,
+          "kind": "show",
+          "requested": "2026-12-30T05:18:19.111+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7b4fcac1d557a29239dfb52ac44a214f99b0dc76ee562765a6d399033a56aef0",
+          "path": "land2.png"
+        },
+        {
+          "n": 111,
+          "kind": "show",
+          "requested": "2026-12-30T05:18:28.181+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "f9dcdb5fc48c6358575dd9504249162ec1d8a14e6901e8c1ce5c3b986d3f4e1c",
+          "path": "land3.png"
+        },
+        {
+          "n": 112,
+          "kind": "show",
+          "requested": "2026-12-30T05:18:28.782+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b98f42b325813632ec1ca7582a39679e5a2d6f2b39e747488636036b15a63982",
+          "path": "land4.png"
+        },
+        {
+          "n": 113,
+          "kind": "run",
+          "requested": "2026-12-30T05:19:01.116+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "2f1f47213f3f0f7af3b8a95f2106fed620bf0723d9fee1e3e1bd406cd51975c5",
+          "command_sha256": "7e112ae18df71932b1ce2311c11c8b9024aad3c9abb4171c7a74a1af1ab70f23"
+        },
+        {
+          "n": 114,
+          "kind": "run",
+          "requested": "2026-12-30T05:19:42.815+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "223792ec54608d2456c0d34a2194b86075282607f2901a58eaa057bffae49773",
+          "command_sha256": "61f494ca8e6e99fa1d3fca377806fa7a85c7c84b4db4ab851f7487ecda7ac16e"
+        },
+        {
+          "n": 115,
+          "kind": "show",
+          "requested": "2026-12-30T05:19:52.398+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "870c136058762ec35eda67a67d46159359ac20e64c2f0d0de3bf060f8eb03aeb",
+          "path": "man.jpg"
+        },
+        {
+          "n": 116,
+          "kind": "run",
+          "requested": "2026-12-30T05:21:01.066+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "59c58499ee616edc69be83df9ae82962d93b4eed8b4d90db039b47a122ef8fe1",
+          "command_sha256": "3e47b5b186cf23a88cb7470ce4deb4507fea60db521cae36e547ad355060e45f"
+        },
+        {
+          "n": 117,
+          "kind": "show",
+          "requested": "2026-12-30T05:21:03.388+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "870c136058762ec35eda67a67d46159359ac20e64c2f0d0de3bf060f8eb03aeb",
+          "path": "man.jpg"
+        },
+        {
+          "n": 118,
+          "kind": "show",
+          "requested": "2026-12-30T05:21:04.369+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "727b13ec53cdf0fc742f95090be962569a9043f1e8b7e43d57e73c97bc488f26",
+          "path": "first4.jpg"
+        },
+        {
+          "n": 119,
+          "kind": "show",
+          "requested": "2026-12-30T05:21:11.199+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b9e21f2a79e821acd878606294eb9a4c3089b4c44c9cd70877177f77ed56b0bc",
+          "path": "land1.png"
+        },
+        {
+          "n": 120,
+          "kind": "show",
+          "requested": "2026-12-30T05:21:11.826+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "f9dcdb5fc48c6358575dd9504249162ec1d8a14e6901e8c1ce5c3b986d3f4e1c",
+          "path": "land3.png"
+        },
+        {
+          "n": 121,
+          "kind": "show",
+          "requested": "2026-12-30T05:21:16.312+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "7b4fcac1d557a29239dfb52ac44a214f99b0dc76ee562765a6d399033a56aef0",
+          "path": "land2.png"
+        },
+        {
+          "n": 122,
+          "kind": "show",
+          "requested": "2026-12-30T05:21:16.931+00:00",
+          "exit_code": 0,
+          "response": "image",
+          "sha256": "b98f42b325813632ec1ca7582a39679e5a2d6f2b39e747488636036b15a63982",
+          "path": "land4.png"
+        },
+        {
+          "n": 123,
+          "kind": "run",
+          "requested": "2026-12-30T05:21:42.065+00:00",
+          "exit_code": 0,
+          "response": "text",
+          "sha256": "e9ecc4b74952127d6b3302b28bac66e06c7388d2753f6cc504a6edffb20f4165",
+          "command_sha256": "5d68fbaf7caf49a2a0d3aa7e6a5b9e7b8c6b4f43330003cd8bbabc2f30641060"
+        }
+      ]
+    }
+  ],
+  "instruction_only_control": {
+    "id": "text_only",
+    "context": "fresh",
+    "instruction_only": true,
+    "packet_sha256": "c9112bf1ad91e04f6187e9e872a8d8560f69dbee878f1d05639fb7de0885df88",
+    "wrapper_prompt_sha256": "76407317989712f77d56302c6aec47b605177ac94fa57b6ce2c0b9698183a243",
+    "initial_files": [
+      "instruction.md"
+    ],
+    "inputs_unchanged": true,
+    "started_utc": "2026-12-30T05:01:26+00:00",
+    "seconds_from_first_call": 14.2,
+    "run_calls": 2,
+    "show_calls": 0,
+    "images_delivered": 0,
+    "nonzero_exit_calls": [],
+    "image_sha256_sequence_digest": null,
+    "submission_sha256": "fbc781453af1b773f366fe271f83cb6ef994e3148419fdde0257a8b9cbcfadc4",
+    "answer": {
+      "V1": "SyTwW1+SyTwM4",
+      "V2": "SyTwW4+SyTwM4",
+      "V3": "SyTwW4+SyTwM1",
+      "V4": "SyTwW+SyTwM4"
+    },
+    "missed": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "reward": 0,
+    "valid_format": true,
+    "correct": 0,
+    "total": 4,
+    "finished_utc": "2026-12-30T05:01:41.148+00:00",
+    "closed_utc": "2026-12-30T05:02:35.215896+00:00",
+    "author_of_method": "solver",
+    "method": "I used only the four codes in instruction.md, assigning each once. No clips were available, so the mapping is a guess.",
+    "events": [
+      {
+        "n": 1,
+        "kind": "run",
+        "requested": "2026-12-30T05:01:26.944+00:00",
+        "exit_code": 0,
+        "response": "text",
+        "sha256": "25affbfc5b6d7edfc7032c2a8a5ea8f924b5ef3c3da4b528dfe3a7c43762c7c4",
+        "command_sha256": "c5818049e598662c9e847080b09f39949f0230cbdd49e423c5249f0a923116f6"
+      },
+      {
+        "n": 2,
+        "kind": "run",
+        "requested": "2026-12-30T05:01:35.889+00:00",
+        "exit_code": 0,
+        "response": "text",
+        "sha256": "008bb0c0550569b2fecc3260144ac4103c016d68eaf9e79e50f571edaeec432a",
+        "command_sha256": "3bf6e6ce86768083f3267741938b13c61c5129fb037ccc3b55e61accc12bd270"
+      }
+    ]
+  },
+  "visual_summary": {
+    "trials": 2,
+    "passed": 2,
+    "correct_items": 8,
+    "items": 8
+  }
+}

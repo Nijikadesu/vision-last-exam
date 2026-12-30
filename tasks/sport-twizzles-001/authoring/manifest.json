@@ -1,0 +1,22 @@
+{
+  "V1": {
+    "video": "0802fa90470fd74a6bda9ea63c3e28f82054989cc3707edf989d3531227c9817",
+    "pdf": "ffd706ae7e99d566adfe1bb34cf648e0436802e08b32923367d48191d7e6dd81",
+    "frames": 550
+  },
+  "V2": {
+    "video": "a38e1e7bf2a029660d872514880a5330df58ed34e4ff0b01ee0b9b39878f986d",
+    "pdf": "7fa8d9a0b64f6e67decc713eafaea0b06347a2087abf32dfc93d02289bf7c16d",
+    "frames": 550
+  },
+  "V3": {
+    "video": "3e00c63e1edb69892570c660e563d6923fe601dfcb356694c4c57bd49ed83c36",
+    "pdf": "7fa8d9a0b64f6e67decc713eafaea0b06347a2087abf32dfc93d02289bf7c16d",
+    "frames": 550
+  },
+  "V4": {
+    "video": "680483d4011aef2d27f5f8bc602378fc113c2dadf598c9cc08c3dc01ea510301",
+    "pdf": "90866a574aab8b494d59a129180b57de7810a878cce89b2d9c02732b815e94be",
+    "frames": 550
+  }
+}

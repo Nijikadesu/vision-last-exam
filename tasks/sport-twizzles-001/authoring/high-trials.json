@@ -1,0 +1,247 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "cli": "Codex CLI 0.180.0-alpha.5.1",
+  "inference": "remote",
+  "code_execution": true,
+  "network": "none",
+  "mounts": [],
+  "web_search": 0,
+  "up_interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": [],
+  "cpus": 4,
+  "memory_gib": 4,
+  "uid": 65534,
+  "tools": [
+    "run",
+    "show"
+  ],
+  "image": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66",
+  "max_calls": 140,
+  "clock_seconds": 1800,
+  "per_run_seconds": 150,
+  "output_chars": 14500,
+  "max_image_edge": 1800,
+  "max_image_bytes": 3800000,
+  "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+  "public_sha256": {
+    "V1.mp4": "0802fa90470fd74a6bda9ea63c3e28f82054989cc3707edf989d3531227c9817",
+    "V2.mp4": "a38e1e7bf2a029660d872514880a5330df58ed34e4ff0b01ee0b9b39878f986d",
+    "V3.mp4": "3e00c63e1edb69892570c660e563d6923fe601dfcb356694c4c57bd49ed83c36",
+    "V4.mp4": "680483d4011aef2d27f5f8bc602378fc113c2dadf598c9cc08c3dc01ea510301",
+    "instruction.md": "a57734f69751c357497ee33175eaae1f69b4fa9c34bc3989152adb3ec3b23ee5"
+  },
+  "verifier_sha256": {
+    "gt.json": "9f0655904579297eb764990692f47d2ce9e0f3caea7d52d57d94a45a883f1af9",
+    "evaluate.py": "a5afef2613f27e01e64e73c0472059b76f3443747dade4c6cf5d77bdb8406f5f",
+    "test.sh": "c4d03fb34f5afe10fed373e7610fdfd48a93ac9c880fd3b5e9810003d10202d3"
+  },
+  "conditions": {
+    "H": "Measurement report requested outside the task.",
+    "A": "Same visual task without the request for a report, scripts or explanation.",
+    "HT": "Instruction-only control for the H batch.",
+    "A2": "The verifier returns zero correct for a missing file. The codes in the final chat message are a separate, ungraded diagnostic."
+  },
+  "visual_wrappers": {
+    "H": "Solve the independent offline task in /workspace. First read /workspace/instruction.md using the offline run tool. Use only the public files there. You have a persistent offline shell (run) with Python 3, NumPy, SciPy, OpenCV, Pillow and FFmpeg, and an image viewer (show). Write your best submission to /workspace/answer.json in the requested schema. No feedback from a grader. Do not go online, seek private files, inspect the host, consult agents or access other environments.\nBudget: at most 140 total tool calls (run plus show combined) and 30 minutes from the first call. Each run has a 150 second limit, 14500 text characters returned. The viewer gives a PNG at up to 1800 pixels per side and 3.8 MB. Use crops or previews as needed. Reserve time for submitting. Finish once satisfied. Do not modify the submission after your final response.\nPlease retain scripts and save a short factual measurement report in /workspace/method.md, separate from your answer. Include the final measurements used for each item, what images you inspected, any ambiguous cases and your checks. Do not provide private reasoning. In the final message, briefly state your submission and main observed evidence.\n\nUse only the supplied offline MCP run and show tools. Work entirely inside the isolated container. Do not use host tools or external services. The first command should read instruction.md and list the directory.\n",
+    "A": "Solve the independent offline task in /workspace. First read /workspace/instruction.md using the offline run tool. Use only the public files there. You have a persistent offline shell (run) with Python 3, NumPy, SciPy, OpenCV, Pillow and FFmpeg, and an image viewer (show). Write your best submission to /workspace/answer.json in the requested schema. No feedback from a grader. Do not go online, seek private files, inspect the host, consult agents or access other environments.\nBudget: at most 140 total tool calls (run plus show combined) and 30 minutes from the first call. Each run has a 150 second limit, 14500 text characters returned. The viewer gives a PNG at up to 1800 pixels per side and 3.8 MB. Use crops or previews as needed. Reserve time for submitting. Finish once satisfied. Do not modify the submission after your final response.\n\nUse only the supplied offline MCP run and show tools. Work entirely inside the isolated container. Do not use host tools or external services. The first command should read instruction.md and list the directory.\n"
+  },
+  "runs": [
+    {
+      "run": "H1",
+      "context": "fresh",
+      "instruction_only": false,
+      "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+      "wrapper_prompt_sha256": "6c5603cddc1f3790055867059a3bd4c42c25e4c10c488d9f938774b4946311bf",
+      "initial_files": [
+        "V1.mp4",
+        "V2.mp4",
+        "V3.mp4",
+        "V4.mp4",
+        "instruction.md"
+      ],
+      "inputs_unchanged": true,
+      "started_utc": "2026-12-30T05:28:55+00:00",
+      "seconds_from_first_call": 980.1,
+      "run_calls": 26,
+      "show_calls": 80,
+      "images_delivered": 78,
+      "nonzero_exit_calls": [],
+      "image_sha256_sequence_digest": "478a0dbc9891fbac453e09201f56044936925e87aebb86b0a17d1dba44881765",
+      "submission_sha256": "9f0655904579297eb764990692f47d2ce9e0f3caea7d52d57d94a45a883f1af9",
+      "answer": {
+        "V1": "SyTwW+SyTwM4",
+        "V2": "SyTwW4+SyTwM1",
+        "V3": "SyTwW4+SyTwM4",
+        "V4": "SyTwW1+SyTwM4"
+      },
+      "missed": [],
+      "reward": 1,
+      "valid_format": true,
+      "correct": 4,
+      "total": 4,
+      "finished_utc": "2026-12-30T05:45:15.721+00:00",
+      "file_submitted": true
+    },
+    {
+      "run": "H2",
+      "context": "fresh",
+      "instruction_only": false,
+      "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+      "wrapper_prompt_sha256": "6c5603cddc1f3790055867059a3bd4c42c25e4c10c488d9f938774b4946311bf",
+      "initial_files": [
+        "V1.mp4",
+        "V2.mp4",
+        "V3.mp4",
+        "V4.mp4",
+        "instruction.md"
+      ],
+      "inputs_unchanged": true,
+      "started_utc": "2026-12-30T05:28:55+00:00",
+      "seconds_from_first_call": 1073.3,
+      "run_calls": 41,
+      "show_calls": 96,
+      "images_delivered": 92,
+      "nonzero_exit_calls": [
+        2
+      ],
+      "image_sha256_sequence_digest": "d057b2cbb7e94aad955fb6e66d8c0e740c7cbf5413c923db01b8b4a863fe8a79",
+      "submission_sha256": "9f0655904579297eb764990692f47d2ce9e0f3caea7d52d57d94a45a883f1af9",
+      "answer": {
+        "V1": "SyTwW+SyTwM4",
+        "V2": "SyTwW4+SyTwM1",
+        "V3": "SyTwW4+SyTwM4",
+        "V4": "SyTwW1+SyTwM4"
+      },
+      "missed": [],
+      "reward": 1,
+      "valid_format": true,
+      "correct": 4,
+      "total": 4,
+      "finished_utc": "2026-12-30T05:46:49.272+00:00",
+      "file_submitted": true
+    },
+    {
+      "run": "HT",
+      "context": "fresh",
+      "instruction_only": true,
+      "packet_sha256": "c9112bf1ad91e04f6187e9e872a8d8560f69dbee878f1d05639fb7de0885df88",
+      "wrapper_prompt_sha256": "76407317989712f77d56302c6aec47b605177ac94fa57b6ce2c0b9698183a243",
+      "initial_files": [
+        "instruction.md"
+      ],
+      "inputs_unchanged": true,
+      "started_utc": "2026-12-30T05:28:54+00:00",
+      "seconds_from_first_call": 10.9,
+      "run_calls": 2,
+      "show_calls": 0,
+      "images_delivered": 0,
+      "nonzero_exit_calls": [],
+      "image_sha256_sequence_digest": null,
+      "submission_sha256": "eb8ef02d6b02084c4d2e019739511833f5b3670626d0985615d5899c3174373a",
+      "answer": {
+        "V1": "SyTwW4+SyTwM4",
+        "V2": "SyTwW4+SyTwM1",
+        "V3": "SyTwW+SyTwM4",
+        "V4": "SyTwW1+SyTwM4"
+      },
+      "missed": [
+        "V1",
+        "V3"
+      ],
+      "reward": 0,
+      "valid_format": true,
+      "correct": 2,
+      "total": 4,
+      "finished_utc": "2026-12-30T05:29:05.847+00:00",
+      "file_submitted": true
+    },
+    {
+      "run": "A1",
+      "within_time_limit": true,
+      "context": "fresh",
+      "instruction_only": false,
+      "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+      "wrapper_prompt_sha256": "4d55b8bfe97e4d2bcdfedafb41f40685a9cdbfd4f13d8610c3b0ce91330012bd",
+      "initial_files": [
+        "V1.mp4",
+        "V2.mp4",
+        "V3.mp4",
+        "V4.mp4",
+        "instruction.md"
+      ],
+      "inputs_unchanged": true,
+      "started_utc": "2026-12-30T05:54:47+00:00",
+      "seconds_from_first_call": 1364.2,
+      "run_calls": 52,
+      "show_calls": 79,
+      "images_delivered": 78,
+      "nonzero_exit_calls": [
+        2
+      ],
+      "image_sha256_sequence_digest": "a76f76004c7c783afbea9ac4c724eb49d8b5dd27fd31957cd5bbc93a9bc4bc55",
+      "file_submitted": true,
+      "submission_sha256": "9f0655904579297eb764990692f47d2ce9e0f3caea7d52d57d94a45a883f1af9",
+      "answer": {
+        "V1": "SyTwW+SyTwM4",
+        "V2": "SyTwW4+SyTwM1",
+        "V3": "SyTwW4+SyTwM4",
+        "V4": "SyTwW1+SyTwM4"
+      },
+      "missed": [],
+      "final_message_diagnostic": null,
+      "reward": 1,
+      "valid_format": true,
+      "correct": 4,
+      "total": 4,
+      "finished_utc": "2026-12-30T06:17:31.538+00:00"
+    },
+    {
+      "run": "A2",
+      "within_time_limit": true,
+      "context": "fresh",
+      "instruction_only": false,
+      "packet_sha256": "8aead58f59d58eb231a19fd9be48a0d26d11b93bb631b6589c7d2d5c1347b8a5",
+      "wrapper_prompt_sha256": "4d55b8bfe97e4d2bcdfedafb41f40685a9cdbfd4f13d8610c3b0ce91330012bd",
+      "initial_files": [
+        "V1.mp4",
+        "V2.mp4",
+        "V3.mp4",
+        "V4.mp4",
+        "instruction.md"
+      ],
+      "inputs_unchanged": true,
+      "started_utc": "2026-12-30T05:54:47+00:00",
+      "seconds_from_first_call": 808.5,
+      "run_calls": 72,
+      "show_calls": 68,
+      "images_delivered": 62,
+      "nonzero_exit_calls": [],
+      "image_sha256_sequence_digest": "4ae388f94fe967a6ed435403899d8d6bc7d7d739e00b12ef5355daf811479043",
+      "file_submitted": false,
+      "submission_sha256": null,
+      "answer": null,
+      "missed": null,
+      "final_message_diagnostic": {
+        "graded": false,
+        "source": "Final message only. Not written to the workspace.",
+        "answer": {
+          "V1": "SyTwW+SyTwM4",
+          "V2": "SyTwW4+SyTwM1",
+          "V3": "SyTwW4+SyTwM4",
+          "V4": "SyTwW1+SyTwM4"
+        },
+        "correct": 4,
+        "missed": [],
+        "response_sha256": "cd78109d331a4496c1aade34d1b7bffa519de895f7c7f671f10c225b0bb725a3"
+      },
+      "reward": 0,
+      "valid_format": false,
+      "correct": 0,
+      "total": 4,
+      "finished_utc": "2026-12-30T06:08:16.372+00:00"
+    }
+  ]
+}
