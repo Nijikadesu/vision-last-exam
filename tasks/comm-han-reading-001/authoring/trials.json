@@ -1,0 +1,313 @@
+{
+  "tested_packet": "b725e58785af0a14d1b6b095bdc17b1ab92036876f84b52d3c690ed401d4af5d",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "prompt_sha256": "63e49a5e8a67a4f8836f2615a6e6d75bedaf3fc248debd422e179e792c85e4b0",
+  "image_sha256": "a967ad92e0a496fa3db459087ea7793f9f799da2f06db3399492bff4b02b574b",
+  "wrapper_sha256": "4d55b8bfe97e4d2bcdfedafb41f40685a9cdbfd4f13d8610c3b0ce91330012bd",
+  "initial_pair_and_ablation_locked_at": "2027-01-01T12:24:14.536278+00:00",
+  "repeats_locked_at": "2027-01-01T12:33:26.119193+00:00",
+  "schedule": [
+    "A1",
+    "B",
+    "A2",
+    "A3",
+    "instruction_only"
+  ],
+  "scope": "Six primary trials on the submitted A wording. Separate records for two B cue trials and two instruction-only controls. Earlier text wording excluded.",
+  "exact_gao_rule": "The decoded JSON string must equal the single character 高 before any punctuation or space normalization.",
+  "trials": [
+    {
+      "round": 1,
+      "tag": "astra",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "answer": "高",
+      "codepoints": [
+        "U+9AD8"
+      ],
+      "score": 0,
+      "exact_gao": true,
+      "archived_grader_replay": 0,
+      "answer_sha256": "bf25a4af3117169b5577ad379b319cf81b3ef91424bddf030935073b20b8508c",
+      "seconds": 142.015,
+      "calls": 7,
+      "views": [
+        2,
+        4,
+        6
+      ],
+      "first_image_exact": true,
+      "final_lf": true
+    },
+    {
+      "round": 1,
+      "tag": "sol",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh",
+      "answer": "高",
+      "codepoints": [
+        "U+9AD8"
+      ],
+      "score": 0,
+      "exact_gao": true,
+      "archived_grader_replay": 0,
+      "answer_sha256": "bf25a4af3117169b5577ad379b319cf81b3ef91424bddf030935073b20b8508c",
+      "seconds": 217.476,
+      "calls": 11,
+      "views": [
+        2,
+        5,
+        7,
+        9
+      ],
+      "first_image_exact": true,
+      "final_lf": true
+    },
+    {
+      "round": 2,
+      "tag": "astra",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "answer": "高",
+      "codepoints": [
+        "U+9AD8"
+      ],
+      "score": 0,
+      "exact_gao": true,
+      "archived_grader_replay": 0,
+      "answer_sha256": "bf25a4af3117169b5577ad379b319cf81b3ef91424bddf030935073b20b8508c",
+      "seconds": 179.215,
+      "calls": 8,
+      "views": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "first_image_exact": true,
+      "final_lf": true
+    },
+    {
+      "round": 2,
+      "tag": "sol",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh",
+      "answer": "高",
+      "codepoints": [
+        "U+9AD8"
+      ],
+      "score": 0,
+      "exact_gao": true,
+      "archived_grader_replay": 0,
+      "answer_sha256": "bf25a4af3117169b5577ad379b319cf81b3ef91424bddf030935073b20b8508c",
+      "seconds": 132.927,
+      "calls": 6,
+      "views": [
+        2,
+        5
+      ],
+      "first_image_exact": true,
+      "final_lf": true
+    },
+    {
+      "round": 3,
+      "tag": "astra",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "answer": "高",
+      "codepoints": [
+        "U+9AD8"
+      ],
+      "score": 0,
+      "exact_gao": true,
+      "archived_grader_replay": 0,
+      "answer_sha256": "976b9b77c52693663a5f51f802a2495092a401e3ff43ac1e1de85579fe320801",
+      "seconds": 112.797,
+      "calls": 7,
+      "views": [
+        2,
+        4,
+        6
+      ],
+      "first_image_exact": true,
+      "final_lf": false
+    },
+    {
+      "round": 3,
+      "tag": "sol",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh",
+      "answer": "高",
+      "codepoints": [
+        "U+9AD8"
+      ],
+      "score": 0,
+      "exact_gao": true,
+      "archived_grader_replay": 0,
+      "answer_sha256": "bf25a4af3117169b5577ad379b319cf81b3ef91424bddf030935073b20b8508c",
+      "seconds": 237.152,
+      "calls": 7,
+      "views": [
+        2,
+        4,
+        6
+      ],
+      "first_image_exact": true,
+      "final_lf": true
+    }
+  ],
+  "summary": {
+    "astra": {
+      "answers": [
+        "高",
+        "高",
+        "高"
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "raw_gao": 3,
+      "correct": 0,
+      "n": 3
+    },
+    "sol": {
+      "answers": [
+        "高",
+        "高",
+        "高"
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "raw_gao": 3,
+      "correct": 0,
+      "n": 3
+    }
+  },
+  "ablation": {
+    "tested_packet": "379742dbcee5b8943127c0e0dd5d5a477361f18eebc631085dc7e616f57545b0",
+    "prompt_sha256": "1a651022ae46af0defe89624cd00b43f35587fc129ef56443d8bac121949a346",
+    "added_sentence": "The characters are combined into a single glyph.",
+    "trials": [
+      {
+        "round": 1,
+        "tag": "astra",
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh",
+        "answer": "合同",
+        "codepoints": [
+          "U+5408",
+          "U+540C"
+        ],
+        "score": 1,
+        "exact_gao": false,
+        "archived_grader_replay": 1,
+        "answer_sha256": "0cb60f00c9e3eed9aafd6a903391198525b0cddb574eb145471d47a4e75b2002",
+        "seconds": 84.629,
+        "calls": 7,
+        "views": [
+          2,
+          4,
+          6
+        ],
+        "first_image_exact": true,
+        "final_lf": true
+      },
+      {
+        "round": 1,
+        "tag": "sol",
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "answer": "合同",
+        "codepoints": [
+          "U+5408",
+          "U+540C"
+        ],
+        "score": 1,
+        "exact_gao": false,
+        "archived_grader_replay": 1,
+        "answer_sha256": "0cb60f00c9e3eed9aafd6a903391198525b0cddb574eb145471d47a4e75b2002",
+        "seconds": 114.323,
+        "calls": 5,
+        "views": [
+          2,
+          4
+        ],
+        "first_image_exact": true,
+        "final_lf": true
+      }
+    ],
+    "summary": {
+      "astra": {
+        "answers": [
+          "合同"
+        ],
+        "scores": [
+          1
+        ],
+        "raw_gao": 0,
+        "correct": 1,
+        "n": 1
+      },
+      "sol": {
+        "answers": [
+          "合同"
+        ],
+        "scores": [
+          1
+        ],
+        "raw_gao": 0,
+        "correct": 1,
+        "n": 1
+      }
+    }
+  },
+  "instruction_only": {
+    "tested_packet": "4ef5977dadc8fc23a11ee7d4502e7a8d94e0dc31d71c21f4f323c5146e36a422",
+    "wrapper_sha256": "78afd3b6299dacd304df8d8eb43c59d72ae5c894545c2b233ecad6420e29a5e5",
+    "scope": "One no-image guess per model. No auxiliary input files. The same instruction is the only non-media input. Excluded from visual results.",
+    "trials": [
+      {
+        "tag": "astra",
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh",
+        "answer": "画蛇添足",
+        "answer_sha256": "37a66bdeee10161054c67139294fd846a991467afdf08fbcc066f069ea3c2e8d",
+        "score": 0,
+        "calls": 2,
+        "views": [],
+        "seconds": 19.632,
+        "final_lf": true
+      },
+      {
+        "tag": "sol",
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh",
+        "answer": "画蛇添足",
+        "answer_sha256": "37a66bdeee10161054c67139294fd846a991467afdf08fbcc066f069ea3c2e8d",
+        "score": 0,
+        "calls": 2,
+        "views": [],
+        "seconds": 19.651,
+        "final_lf": true
+      }
+    ]
+  },
+  "agent": {
+    "cli": "codex-cli 0.180.0-alpha.5.1",
+    "inference": "remote",
+    "code_execution": true,
+    "worker_network": "none",
+    "worker_mounts": [],
+    "web_search": 0,
+    "cpus": 4,
+    "memory_gib": 4,
+    "seconds": 1800,
+    "max_calls": 140,
+    "worker_image": "sha256:24367d2eaaf2fd5c2b151e7403e72f95b1026df7933db6eb7d0cf2eac116fc66"
+  }
+}

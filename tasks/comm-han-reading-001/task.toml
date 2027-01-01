@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/comm-han-reading-001"
+version = "0.1.0"
+description = "Read the Chinese expression in a single circular seal impression."
+keywords = ["vle", "D11", "comm", "Chinese", "transcription"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Wikimedia Commons"
+source_id = "File:印章 合同.jpg, page 130338785, revision 908068739"
+source_license = "Public domain (Wikimedia Commons PD-Art / PD-old-100)"
+reward_rule = "One JSON string. Ignore whitespace and punctuation. Accept both orders of the two source characters, the documented contracted scalar or its overlapping ideographic description."
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 1
+image_resolution = "495x478"
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

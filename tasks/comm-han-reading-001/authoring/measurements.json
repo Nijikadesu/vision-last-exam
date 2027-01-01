@@ -1,0 +1,159 @@
+{
+  "image": "62e02861eb3b84196d39265ff5d33edda464992f9d79708424fd175fb814e291",
+  "methods": [
+    {
+      "channel": "R minus G",
+      "otsu_threshold": 37,
+      "strokes": [
+        {
+          "connectivity": 4,
+          "central_ink_pixels": 5861,
+          "central_component_inclusive_bbox": [
+            197,
+            216,
+            295,
+            348
+          ],
+          "central_strokes_joined": true,
+          "central_holes_larger_than_100px": [
+            2660
+          ],
+          "central_component_distinct": true,
+          "both_rails_join_crossbar": true,
+          "upper_peak_joins_both_rails": true
+        },
+        {
+          "connectivity": 8,
+          "central_ink_pixels": 5861,
+          "central_component_inclusive_bbox": [
+            197,
+            216,
+            295,
+            348
+          ],
+          "central_strokes_joined": true,
+          "central_holes_larger_than_100px": [
+            2660
+          ],
+          "central_component_distinct": true,
+          "both_rails_join_crossbar": true,
+          "upper_peak_joins_both_rails": true
+        }
+      ]
+    },
+    {
+      "channel": "255 minus luma",
+      "otsu_threshold": 99,
+      "strokes": [
+        {
+          "connectivity": 4,
+          "central_ink_pixels": 5724,
+          "central_component_inclusive_bbox": [
+            197,
+            217,
+            295,
+            348
+          ],
+          "central_strokes_joined": true,
+          "central_holes_larger_than_100px": [
+            2685
+          ],
+          "central_component_distinct": true,
+          "both_rails_join_crossbar": true,
+          "upper_peak_joins_both_rails": true
+        },
+        {
+          "connectivity": 8,
+          "central_ink_pixels": 5724,
+          "central_component_inclusive_bbox": [
+            197,
+            217,
+            295,
+            348
+          ],
+          "central_strokes_joined": true,
+          "central_holes_larger_than_100px": [
+            2685
+          ],
+          "central_component_distinct": true,
+          "both_rails_join_crossbar": true,
+          "upper_peak_joins_both_rails": true
+        }
+      ]
+    }
+  ],
+  "stable_red_tests": [
+    [
+      25,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      30,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      35,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      40,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      45,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      50,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      55,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      60,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      65,
+      [
+        true,
+        true
+      ]
+    ],
+    [
+      70,
+      [
+        false,
+        true
+      ]
+    ]
+  ],
+  "limitation": "Connectivity verifies specific strokes only. The outline is partly fused with the enclosing circle and labels depend on known seal forms. This is not an unaided reading trial.",
+  "note": "Measurements were made on source JPEG RGB bytes before testing. They agree pixel for pixel with the PNG. The red sensitivity test lists 4-connected then 8-connected checks. No human statistics are asserted."
+}

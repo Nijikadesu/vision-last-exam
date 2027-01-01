@@ -1,0 +1,50 @@
+{
+  "source": "https://img.library.sh.cn/gj/seal/fh3c1uzycet05z87.jpg",
+  "alternative": "https://commons.wikimedia.org/wiki/File:%E5%8D%B0%E7%AB%A0_%E5%90%88%E5%90%8C.jpg",
+  "archive_sha256": "62e02861eb3b84196d39265ff5d33edda464992f9d79708424fd175fb814e291",
+  "source_name": "Xiang Yuanbian, 合同, a photographed or scanned reproduction of a seal impression from a printed catalogue.",
+  "sha256": "a967ad92e0a496fa3db459087ea7793f9f799da2f06db3399492bff4b02b574b",
+  "size": [
+    495,
+    478
+  ],
+  "rgb_sha256": "bf579a9fb0c1b2657e4e9d63e147de5248acfc3ab1627632bc20f6be145528ce",
+  "mode": "RGB",
+  "png_chunks": [
+    "IDAT",
+    "IEND",
+    "IHDR",
+    "pHYs"
+  ],
+  "pixels": 236610,
+  "differing_decoded_pixels": 0,
+  "processing": "Original JPEG decoded at native dimensions by djpeg 3.1.4.1. FFmpeg 8.1.1 repackages the unmodified full RGB raster as PNG. No crop, rotation, redraw or resampling. Only geometry and pixel chunks remain.",
+  "includes_identifying_metadata": false,
+  "record": {
+    "name": "合同",
+    "owner": "项元汴",
+    "primary_record": "https://data.library.sh.cn/gj/entity/seal/ng5t0qr812fuo1nz",
+    "catalogue_image": "https://data.library.sh.cn/gj/resource/img/fh3c1uzycet05z87",
+    "quoted_source": "钟银兰主编《中国鉴藏家印鉴大全》（江西美术出版社，2008.7）",
+    "original": "https://img.library.sh.cn/gj/seal/fh3c1uzycet05z87.jpg",
+    "identical_image_ids": [
+      "fh3c1uzycet05z87",
+      "fiaxowtn4awz0q5s",
+      "gkjnlzm6b2rbfnvn",
+      "sh0tian8kkdvn34f"
+    ],
+    "sha256": "62e02861eb3b84196d39265ff5d33edda464992f9d79708424fd175fb814e291",
+    "bytes": 83883,
+    "sha1": "2b23154415dce1f64e3836f477dabd0df7b9f891",
+    "commons": "https://commons.wikimedia.org/wiki/File:%E5%8D%B0%E7%AB%A0_%E5%90%88%E5%90%8C.jpg",
+    "commons_license": "PD-Art|PD-old-100",
+    "site_default": "CC BY-NC-SA 2.0 unless otherwise noted",
+    "comment": "Commons uses a public-domain rationale for a faithful reproduction. No item-specific grant from the library has been inferred. No assessment is implied for the 2008 book as a whole."
+  },
+  "file_page": "https://commons.wikimedia.org/wiki/File:%E5%8D%B0%E7%AB%A0_%E5%90%88%E5%90%8C.jpg",
+  "revision": 908068739,
+  "uploaded": "2023-04-03T17:51:58Z",
+  "uploader": "Stevenliuyi",
+  "upstream_declaration": "{{PD-Art|PD-old-100}}",
+  "commons_metadata_license": "Public domain"
+}
